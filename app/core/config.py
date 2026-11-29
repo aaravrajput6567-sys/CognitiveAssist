@@ -13,6 +13,32 @@ DATA_DIR.mkdir(parents=True, exist_ok=True)
 UPLOAD_DIR.mkdir(parents=True, exist_ok=True)
 SAMPLE_PHOTOS_DIR.mkdir(parents=True, exist_ok=True)
 
+
+def _load_dotenv(env_path: Path) -> None:
+    """Load key=value pairs from .env into os.environ without overwriting existing vars."""
+    if not env_path.is_file():
+        return
+    try:
+        for raw_line in env_path.read_text(encoding="utf-8").splitlines():
+            line = raw_line.strip()
+            if not line or line.startswith("#") or "=" not in line:
+                continue
+            if line.startswith("export "):
+                line = line[7:].strip()
+            key, _, val = line.partition("=")
+            key = key.strip()
+            val = val.strip()
+            if len(val) >= 2 and val[0] == val[-1] and val[0] in ('"', "'"):
+                val = val[1:-1]
+            if key:
+                os.environ.setdefault(key, val)
+    except OSError:
+        pass
+
+
+_load_dotenv(BASE_DIR / ".env")
+
+
 class Settings(BaseModel):
     PROJECT_NAME: str = "CognitiveAssist"
     VERSION: str = "1.0.0"
@@ -23,7 +49,7 @@ class Settings(BaseModel):
     
     # Gemini AI
     GEMINI_API_KEY: str = os.getenv("GEMINI_API_KEY") or os.getenv("GOOGLE_API_KEY") or ""
-    GEMINI_MODEL: str = "gemini-2.5-flash"
+    GEMINI_MODEL: str = "gemini-3.8-flash"
     
     # Computer Vision / Fatigue Thresholds
     EAR_DROWSY_THRESHOLD: float = 0.21

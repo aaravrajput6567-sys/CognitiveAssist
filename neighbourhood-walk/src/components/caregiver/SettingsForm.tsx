@@ -42,7 +42,7 @@ export const SettingsForm: React.FC<SettingsFormProps> = ({ initialSettings, onS
           value={settings.nickname}
           onChange={(e) => setSettings({ ...settings, nickname: e.target.value })}
           className="w-full px-4 py-3 text-lg rounded-xl border-2 border-stone-300 dark:border-stone-700 bg-white dark:bg-stone-800"
-          placeholder="e.g. Eleanor"
+          placeholder="e.g. Meera"
           maxLength={24}
         />
         <p className="text-sm text-stone-500 mt-1">Stored only on this device for a friendly greeting.</p>

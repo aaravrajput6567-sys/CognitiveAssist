@@ -10,7 +10,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700;800;900&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;0,800;1,400;1,600&display=swap" rel="stylesheet">
   
-  <link rel="stylesheet" href="/static/css/style.css?v=3.2">
+  <link rel="stylesheet" href="/static/css/style.css?v=3.6">
   
   <!-- Chart.js for Caregiver Analytics -->
   <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -35,9 +35,6 @@
           <h1>CognitiveAssist</h1>
         </div>
       </a>
-      <a href="/" class="btn-back-to-landing" title="View Landing Page & Platform Overview">
-        <span>← Overview</span>
-      </a>
     </div>
 
     <!-- View Switcher -->
@@ -54,7 +51,7 @@
     <div class="user-auth-pill" id="user-auth-pill">
       <div class="user-role-badge badge-senior" id="user-role-badge">
         <span class="user-avatar-icon" id="user-avatar-icon">👵</span>
-        <span class="user-display-name" id="user-display-name">Eleanor Vance</span>
+        <span class="user-display-name" id="user-display-name">Meera Sharma</span>
         <span class="user-portal-tag" id="user-portal-tag">Senior Hub</span>
       </div>
       <button class="btn-logout" id="btn-logout" title="Sign out of portal">Sign Out</button>
@@ -89,15 +86,15 @@
          VIEW 1: SENIOR PLAYER PORTAL
          ==================================================================== -->
     <section class="view-section active" id="view-senior">
-      <!-- Senior Hub Top Row (Home Page): Compact Good Morning Eleanor Box with Streak & Search Bar -->
+      <!-- Senior Hub Top Row (Home Page): Compact Good Morning Meera Box with Streak & Search Bar -->
       <div class="senior-hub-top-row" id="senior-hub-top-row">
-        <!-- Compact Good Morning Eleanor Box with Avatar, Greeting & Daily Streak inside -->
+        <!-- Compact Good Morning Meera Box with Avatar, Greeting & Daily Streak inside -->
         <div class="senior-greeting-box">
           <div class="senior-avatar-ring">
-            <span class="avatar-initials">EV</span>
+            <span class="avatar-initials">MS</span>
             <span class="avatar-status-dot" title="Wellness Status: Radiant"></span>
           </div>
-          <h2 class="greeting-heading">Good Morning, Eleanor!</h2>
+          <h2 class="greeting-heading">Good Morning, Meera!</h2>
           <div class="greeting-divider" aria-hidden="true"></div>
           <div class="greeting-streak">
             <span class="streak-label">Streak:</span>
@@ -197,6 +194,22 @@
           </a>
         </div>
 
+        <!-- Game 6: The Missing Item (Source Memory Prototype) -->
+        <div class="game-card card-missing" style="border-top: 4px solid #F4B840;">
+          <div class="card-accent-tag" style="background: rgba(244, 184, 64, 0.18); color: #B45309; border: 1px solid rgba(244, 184, 64, 0.45);">Source Memory</div>
+          <div class="game-card-top">
+            <div class="game-icon-circle icon-missing" style="background: rgba(244, 184, 64, 0.18); color: #B45309;">
+              <span>🔍</span>
+            </div>
+            <h3>The Missing Item</h3>
+            <p>Listen to friendly neighbours, remember who shared which clue, and find missing everyday items around the house.</p>
+          </div>
+          <a href="/static/missing-item/index.html" class="btn btn-primary btn-large btn-missing" id="btn-launch-missing" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <span>Solve Home Mystery</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
       </div>
 
       <!-- Active Game Arena (Dynamically Populated) -->
@@ -283,7 +296,7 @@
 
         <!-- 4. Morning Routine Builder Board (Research Prototype) -->
         <div class="game-board-container" id="arena-routine" style="display:none; width:100%; min-height:85vh; padding:0;">
-          <iframe id="iframe-routine" src="/static/routine/index.html" style="width:100%; height:85vh; border:none; border-radius:16px; background-color:transparent;" title="Morning Routine Builder"></iframe>
+          <iframe id="iframe-routine" src="/static/routine/index.html?v=2" style="width:100%; height:85vh; border:none; border-radius:16px; background-color:transparent;" title="Morning Routine Builder"></iframe>
         </div>
 
       </div>
@@ -294,165 +307,225 @@
          VIEW 2: CAREGIVER & CLINICIAN ANALYTICS PORTAL
          ==================================================================== -->
     <section class="view-section" id="view-caregiver">
-      
-      <!-- Patient Meta Header -->
-      <div class="caregiver-header-card">
-        <div class="patient-profile-summary">
-          <div class="patient-avatar-circle">EV</div>
-          <div>
-            <h2 class="patient-name">Eleanor Vance</h2>
-            <p id="patient-meta-display" class="patient-clinical-subtitle">76 yrs • Mild Cognitive Impairment (MCI) • Care ID: #PT-8421</p>
-          </div>
-        </div>
-        <div class="caregiver-actions-bar">
-          <button class="btn btn-secondary" id="btn-refresh-dashboard">
-            Refresh Analytics
-          </button>
-          <button class="btn btn-primary" id="btn-view-report">
-            Clinical Report
-          </button>
-        </div>
-      </div>
-
-      <!-- Top-Level KPI Summary Cards Grid -->
-      <div class="dashboard-kpi-grid">
-        <div class="kpi-card kpi-blue">
-          <div class="kpi-header">
-            <span class="kpi-title">Cognitive Retention Index</span>
-            <span class="kpi-badge badge-blue">CRI</span>
-          </div>
-          <div class="kpi-value" id="kpi-cri">--/100</div>
-          <div class="kpi-sub" id="kpi-cri-trend">
-            Trajectory: Stable
-          </div>
-        </div>
-
-        <div class="kpi-card kpi-purple">
-          <div class="kpi-header">
-            <span class="kpi-title">Avg Reaction Latency</span>
-            <span class="kpi-badge badge-purple">Motor</span>
-          </div>
-          <div class="kpi-value" id="kpi-reaction">-- ms</div>
-          <div class="kpi-sub text-muted">Baseline Target: 1,650 ms</div>
-        </div>
-
-        <div class="kpi-card kpi-emerald">
-          <div class="kpi-header">
-            <span class="kpi-title">Autobiographical Recall</span>
-            <span class="kpi-badge badge-emerald">Memory</span>
-          </div>
-          <div class="kpi-value" id="kpi-accuracy">--%</div>
-          <div class="kpi-sub text-success">
-            High episodic retention
-          </div>
-        </div>
-
-        <div class="kpi-card kpi-amber">
-          <div class="kpi-header">
-            <span class="kpi-title">Fatigue Risk Index</span>
-            <span class="kpi-badge badge-amber">CV Ocular</span>
-          </div>
-          <div class="kpi-value" id="kpi-fatigue">Low</div>
-          <div class="kpi-sub" id="kpi-sessions">-- sessions recorded</div>
-        </div>
-      </div>
-
-      <!-- Longitudinal Analytics Charts -->
-      <div class="charts-grid">
-        <!-- Chart 1: Recall Accuracy Trend -->
-        <div class="chart-card">
-          <div class="chart-header">
-            <h3>Memory Recall Accuracy (14-Day Trajectory)</h3>
-          </div>
-          <div class="chart-wrapper">
-            <canvas id="chart-accuracy"></canvas>
-          </div>
-        </div>
-
-        <!-- Chart 2: Reaction Latency Progression -->
-        <div class="chart-card">
-          <div class="chart-header">
-            <h3>Motor Reaction Latency Progression (ms)</h3>
-          </div>
-          <div class="chart-wrapper">
-            <canvas id="chart-latency"></canvas>
-          </div>
-        </div>
-
-        <!-- Chart 3: Fatigue vs Performance Correlation -->
-        <div class="chart-card chart-full-width">
-          <div class="chart-header">
-            <h3>Biometric Ocular Fatigue vs. Task Accuracy Correlation</h3>
-          </div>
-          <div class="chart-wrapper">
-            <canvas id="chart-fatigue"></canvas>
-          </div>
-        </div>
-      </div>
-
-      <!-- Clinical Anomaly Alerts Feed -->
-      <div class="clinical-alerts-card">
-        <div class="section-title-wrap">
-          <h3>Predictive Clinical Alerts &amp; Biomarker Flags</h3>
-        </div>
-        <div id="alerts-feed-list" class="alerts-feed-list"></div>
-      </div>
-
-      <!-- Generative Reminiscence Media Studio -->
-      <div class="reminiscence-manager-card">
-        <div class="manager-header">
-          <div>
-            <div class="section-title-wrap">
-              <h3>Personal Memory Studio &amp; Multimodal AI Generator</h3>
-            </div>
-            <p class="manager-desc">Upload personal family photographs with narrative context. Gemini AI automatically parses image landmarks and family notes to generate compassionate, personalized cognitive therapy trivia.</p>
-          </div>
-        </div>
-
-        <!-- Upload Form -->
-        <form id="form-upload-memory" class="upload-memory-form">
-          <div class="form-grid-fields">
-            <div class="form-group">
-              <label>Memory Title *</label>
-              <input type="text" name="title" required placeholder="e.g., Summer Trip to Maine">
-            </div>
-            <div class="form-group">
-              <label>Year / Era</label>
-              <input type="text" name="event_year" placeholder="e.g., Summer 1984">
-            </div>
-            <div class="form-group">
-              <label>Location</label>
-              <input type="text" name="location" placeholder="e.g., Bar Harbor, Maine">
-            </div>
-            <div class="form-group">
-              <label>People in Photo</label>
-              <input type="text" name="people_in_photo" placeholder="e.g., Husband Thomas, Daughter Sarah">
-            </div>
-          </div>
-
-          <div class="form-group full-width">
-            <label>Family Backstory &amp; Context Notes</label>
-            <textarea name="context_notes" rows="2" placeholder="Describe the joyful story, meaningful details, or fond memories behind this photograph to guide the AI trivia generator."></textarea>
-          </div>
-
-          <div class="form-upload-bottom">
-            <div class="file-picker-wrap">
-              <label class="file-picker-btn">
-                <span>Choose Photo</span>
-                <input type="file" name="file" accept="image/*" required>
-              </label>
-              <span class="file-picker-note">JPEG, PNG, or WebP</span>
-            </div>
-            <button type="submit" class="btn btn-primary btn-generate-ai">
-              Upload &amp; Generate AI Trivia
+      <div class="caregiver-portal-layout" id="caregiver-portal-layout">
+        <!-- Docked Collapsible Caregiver Sidebar -->
+        <aside class="caregiver-sidebar" id="caregiver-sidebar" aria-label="Caregiver Portal Sections">
+          <div class="caregiver-sidebar-top">
+            <span class="caregiver-sidebar-title">Workspace</span>
+            <button
+              type="button"
+              class="caregiver-collapse-btn"
+              id="btn-toggle-sidebar"
+              aria-expanded="true"
+              aria-label="Collapse sidebar"
+              title="Collapse sidebar"
+            >
+              <span class="collapse-chevron" aria-hidden="true">«</span>
             </button>
           </div>
-        </form>
 
-        <!-- Gallery of Memories -->
-        <div class="photo-manager-grid" id="photo-manager-grid"></div>
+          <nav class="caregiver-nav-list">
+            <button type="button" class="caregiver-nav-btn active" data-caregiver-panel="analytics" id="nav-caregiver-analytics" title="Analytics">
+              <span class="caregiver-nav-label">
+                <span class="caregiver-nav-icon" aria-hidden="true">📊</span>
+                <span class="caregiver-nav-text">Analytics</span>
+              </span>
+            </button>
+            <button type="button" class="caregiver-nav-btn" data-caregiver-panel="alerts" id="nav-caregiver-alerts" title="Clinical Alerts">
+              <span class="caregiver-nav-label">
+                <span class="caregiver-nav-icon" aria-hidden="true">🚨</span>
+                <span class="caregiver-nav-text">Clinical Alerts</span>
+              </span>
+              <span class="caregiver-nav-badge" id="sidebar-alerts-count">0</span>
+            </button>
+            <button type="button" class="caregiver-nav-btn" data-caregiver-panel="memory-studio" id="nav-caregiver-memory-studio" title="Personal Memory Studio">
+              <span class="caregiver-nav-label">
+                <span class="caregiver-nav-icon" aria-hidden="true">🖼️</span>
+                <span class="caregiver-nav-text">Memory Studio</span>
+              </span>
+              <span class="caregiver-nav-badge" id="sidebar-memories-count">0</span>
+            </button>
+          </nav>
+
+          <div class="caregiver-sidebar-footer">
+            <div class="sidebar-patient-chip" title="Active Patient: Meera Sharma (#PT-8421)">
+              <span class="sidebar-patient-avatar">MS</span>
+              <div class="sidebar-patient-meta">
+                <strong>Meera Sharma</strong>
+                <span>Patient #PT-8421</span>
+              </div>
+            </div>
+          </div>
+        </aside>
+
+        <!-- Caregiver Main Content Area -->
+        <div class="caregiver-main-content">
+          <!-- Patient Meta Header -->
+          <div class="caregiver-header-card">
+            <div class="patient-profile-summary">
+              <div class="patient-avatar-circle">MS</div>
+              <div>
+                <h2 class="patient-name">Meera Sharma</h2>
+                <p id="patient-meta-display" class="patient-clinical-subtitle">76 yrs • Mild Cognitive Impairment (MCI) • Care ID: #PT-8421</p>
+              </div>
+            </div>
+            <div class="caregiver-actions-bar">
+              <button class="btn btn-secondary" id="btn-refresh-dashboard">
+                Refresh Analytics
+              </button>
+              <button class="btn btn-primary" id="btn-view-report">
+                Clinical Report
+              </button>
+            </div>
+          </div>
+
+          <!-- SECTION 1: ANALYTICS -->
+          <div class="caregiver-tab-panel active" id="caregiver-panel-analytics">
+            <!-- Top-Level KPI Summary Cards Grid -->
+            <div class="dashboard-kpi-grid">
+              <div class="kpi-card kpi-blue">
+                <div class="kpi-header">
+                  <span class="kpi-title">Cognitive Retention Index</span>
+                  <span class="kpi-badge badge-blue">CRI</span>
+                </div>
+                <div class="kpi-value" id="kpi-cri">--/100</div>
+                <div class="kpi-sub" id="kpi-cri-trend">
+                  Trajectory: Stable
+                </div>
+              </div>
+
+              <div class="kpi-card kpi-purple">
+                <div class="kpi-header">
+                  <span class="kpi-title">Avg Reaction Latency</span>
+                  <span class="kpi-badge badge-purple">Motor</span>
+                </div>
+                <div class="kpi-value" id="kpi-reaction">-- ms</div>
+                <div class="kpi-sub text-muted">Baseline Target: 1,650 ms</div>
+              </div>
+
+              <div class="kpi-card kpi-emerald">
+                <div class="kpi-header">
+                  <span class="kpi-title">Autobiographical Recall</span>
+                  <span class="kpi-badge badge-emerald">Memory</span>
+                </div>
+                <div class="kpi-value" id="kpi-accuracy">--%</div>
+                <div class="kpi-sub text-success">
+                  High episodic retention
+                </div>
+              </div>
+
+              <div class="kpi-card kpi-amber">
+                <div class="kpi-header">
+                  <span class="kpi-title">Fatigue Risk Index</span>
+                  <span class="kpi-badge badge-amber">CV Ocular</span>
+                </div>
+                <div class="kpi-value" id="kpi-fatigue">Low</div>
+                <div class="kpi-sub" id="kpi-sessions">-- sessions recorded</div>
+              </div>
+            </div>
+
+            <!-- Longitudinal Analytics Charts -->
+            <div class="charts-grid">
+              <!-- Chart 1: Recall Accuracy Trend -->
+              <div class="chart-card">
+                <div class="chart-header">
+                  <h3>Memory Recall Accuracy (14-Day Trajectory)</h3>
+                </div>
+                <div class="chart-wrapper">
+                  <canvas id="chart-accuracy"></canvas>
+                </div>
+              </div>
+
+              <!-- Chart 2: Reaction Latency Progression -->
+              <div class="chart-card">
+                <div class="chart-header">
+                  <h3>Motor Reaction Latency Progression (ms)</h3>
+                </div>
+                <div class="chart-wrapper">
+                  <canvas id="chart-latency"></canvas>
+                </div>
+              </div>
+
+              <!-- Chart 3: Fatigue vs Performance Correlation -->
+              <div class="chart-card chart-full-width">
+                <div class="chart-header">
+                  <h3>Biometric Ocular Fatigue vs. Task Accuracy Correlation</h3>
+                </div>
+                <div class="chart-wrapper">
+                  <canvas id="chart-fatigue"></canvas>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- SECTION 2: CLINICAL ALERTS -->
+          <div class="caregiver-tab-panel" id="caregiver-panel-alerts">
+            <div class="clinical-alerts-card">
+              <div class="section-title-wrap">
+                <h3>Predictive Clinical Alerts &amp; Biomarker Flags</h3>
+              </div>
+              <div id="alerts-feed-list" class="alerts-feed-list"></div>
+            </div>
+          </div>
+
+          <!-- SECTION 3: PERSONAL MEMORY STUDIO -->
+          <div class="caregiver-tab-panel" id="caregiver-panel-memory-studio">
+            <div class="reminiscence-manager-card">
+              <div class="manager-header">
+                <div>
+                  <div class="section-title-wrap">
+                    <h3>Personal Memory Studio &amp; Multimodal AI Generator</h3>
+                  </div>
+                  <p class="manager-desc">Upload personal family photographs with narrative context. Gemini AI automatically parses image landmarks and family notes to generate compassionate, personalized cognitive therapy trivia.</p>
+                </div>
+              </div>
+
+              <!-- Upload Form -->
+              <form id="form-upload-memory" class="upload-memory-form">
+                <div class="form-grid-fields">
+                  <div class="form-group">
+                    <label>Memory Title *</label>
+                    <input type="text" name="title" required placeholder="e.g., Summer Trip to Goa">
+                  </div>
+                  <div class="form-group">
+                    <label>Year / Era</label>
+                    <input type="text" name="event_year" placeholder="e.g., Summer 1984">
+                  </div>
+                  <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" name="location" placeholder="e.g., Panaji, Goa">
+                  </div>
+                  <div class="form-group">
+                    <label>People in Photo</label>
+                    <input type="text" name="people_in_photo" placeholder="e.g., Husband Ramesh, Daughter Ananya">
+                  </div>
+                </div>
+
+                <div class="form-group full-width">
+                  <label>Family Backstory &amp; Context Notes</label>
+                  <textarea name="context_notes" rows="2" placeholder="Describe the joyful story, meaningful details, or fond memories behind this photograph to guide the AI trivia generator."></textarea>
+                </div>
+
+                <div class="form-upload-bottom">
+                  <div class="file-picker-wrap">
+                    <label class="file-picker-btn">
+                      <span>Choose Photo</span>
+                      <input type="file" name="file" accept="image/*" required>
+                    </label>
+                    <span class="file-picker-note">JPEG, PNG, or WebP</span>
+                  </div>
+                  <button type="submit" class="btn btn-primary btn-generate-ai">
+                    Upload &amp; Generate AI Trivia
+                  </button>
+                </div>
+              </form>
+
+              <!-- Gallery of Memories -->
+              <div class="photo-manager-grid" id="photo-manager-grid"></div>
+            </div>
+          </div>
+        </div>
       </div>
-
     </section>
 
   </main>
@@ -553,9 +626,9 @@
   <script src="/static/js/cv_tracker.js?v=2.7"></script>
   <script src="/static/js/games/memory_matrix.js?v=2.7"></script>
   <script src="/static/js/games/reaction_stroop.js?v=2.7"></script>
-  <script src="/static/js/games/reminiscence_quiz.js?v=2.7"></script>
-  <script src="/static/js/caregiver_dashboard.js?v=2.7"></script>
-  <script src="/static/js/app.js?v=3.2"></script>
+  <script src="/static/js/games/reminiscence_quiz.js?v=2.8"></script>
+  <script src="/static/js/caregiver_dashboard.js?v=3.0"></script>
+  <script src="/static/js/app.js?v=3.6"></script>
 
 </body>
 </html>

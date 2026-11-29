@@ -18,7 +18,7 @@ def db_session():
 def test_user_overview_metrics(db_session):
     """Verify overview KPIs are computed correctly."""
     overview = AnalyticsEngine.compute_user_overview(db_session, user_id=1)
-    assert overview["user_name"] == "Eleanor Vance"
+    assert overview["user_name"] == "Meera Sharma"
     assert overview["total_sessions"] > 0
     assert 0 <= overview["cognitive_retention_index"] <= 100
     assert overview["avg_accuracy_pct"] > 0
@@ -36,7 +36,7 @@ def test_clinical_report_structure(db_session):
     """Verify clinical summary report generation."""
     report = AnalyticsEngine.generate_clinical_report(db_session, user_id=1)
     assert "report_id" in report
-    assert report["patient"]["name"] == "Eleanor Vance"
+    assert report["patient"]["name"] == "Meera Sharma"
     assert "summary_kpis" in report
     assert len(report["clinical_observations"]) > 0
     assert len(report["recommendations"]) > 0

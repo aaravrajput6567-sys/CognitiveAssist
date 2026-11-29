@@ -66,6 +66,18 @@ def serve_walk():
         return FileResponse(str(index_path))
     return {"message": "Neighbourhood Walk dist not found. Please run npm run build."}
 
+# Mount The Missing Item (Source Memory Prototype)
+MISSING_DIST_DIR = Path(__file__).resolve().parent.parent / "the-missing-item" / "dist"
+if MISSING_DIST_DIR.exists():
+    app.mount("/missing-item", StaticFiles(directory=str(MISSING_DIST_DIR), html=True), name="missing-item")
+
+@app.get("/missing")
+def serve_missing():
+    index_path = MISSING_DIST_DIR / "index.html"
+    if index_path.exists():
+        return FileResponse(str(index_path))
+    return {"message": "The Missing Item dist not found. Please run npm run build."}
+
 @app.get("/health")
 def health_check():
     return {"status": "ok", "project": settings.PROJECT_NAME, "version": settings.VERSION}

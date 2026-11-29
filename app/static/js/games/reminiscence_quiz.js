@@ -56,6 +56,7 @@ class ReminiscenceQuizGame {
     this.currentIndex = index;
     const item = this.deck[index];
 
+    if (this.progressEl) this.progressEl.textContent = `Memory ${index + 1} of ${this.deck.length}`;
     if (this.scoreEl) this.scoreEl.textContent = `Score: ${this.score}`;
     if (this.photoEl) {
       this.photoEl.src = item.image_url;
@@ -95,7 +96,8 @@ class ReminiscenceQuizGame {
     if (isCorrect) {
       btn.classList.add("correct");
       this.score += 25;
-      if (this.scoreEl) this.scoreEl.textContent = `Score: ${this.score}`;
+      if (this.progressEl) this.progressEl.textContent = `Memory ${index + 1} of ${this.deck.length}`;
+    if (this.scoreEl) this.scoreEl.textContent = `Score: ${this.score}`;
       if (this.feedbackEl) {
         this.feedbackEl.textContent = item.warm_explanation || "Wonderful memory! That is completely right.";
         this.feedbackEl.style.color = "#16a34a";

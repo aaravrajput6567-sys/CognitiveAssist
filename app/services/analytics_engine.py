@@ -4,10 +4,28 @@ Calculates Cognitive Retention Index (CRI), Reaction Latency Trends,
 Fatigue Correlation, and Generates Automated Clinical Anomaly Alerts.
 """
 import datetime
+import json
 from typing import Dict, Any, List, Optional
 import numpy as np
+from pydantic import BaseModel, Field
 from sqlalchemy.orm import Session
+from ..core.config import settings
 from ..models.models import User, GameSession, TelemetryLog, ClinicalAlert
+
+try:
+    from google import genai
+    GENAI_AVAILABLE = True
+except ImportError:
+    GENAI_AVAILABLE = False
+
+
+class ClinicalReportInsights(BaseModel):
+    clinical_observations: List[str] = Field(
+        description="3 concise, objective clinical observations synthesizing the patient's CRI trend, latency, accuracy, fatigue profile, and active alerts."
+    )
+    recommendations: List[str] = Field(
+        description="3 practical, compassionate, non-diagnostic caregiver recommendations tailored to the patient's metrics."
+    )
 
 class AnalyticsEngine:
     """
@@ -210,9 +228,69 @@ class AnalyticsEngine:
             .all()
         )
 
+        default_observations = [
+            f"Cognitive Retention Index currently stands at {overview.get('cognitive_retention_index')}/100, showing a '{overview.get('cri_trend')}' trajectory.",
+            f"Reaction motor latency averages {overview.get('avg_reaction_ms')} ms with an overall recall accuracy of {overview.get('avg_accuracy_pct')}%.",
+            f"Computer vision engagement monitoring notes a '{overview.get('fatigue_risk_level')}' fatigue profile during morning exercise blocks."
+        ]
+        default_recommendations = [
+            "Maintain consistent daily 10-minute reminiscence therapy sessions to reinforce autobiographical pathways.",
+            "Optimal cognitive alertness observed between 9:30 AM and 11:30 AM; schedule demanding recall tasks in this window.",
+            "Bring this report to the next scheduled geriatric neurological follow-up."
+        ]
+
+        active_alerts = [
+            {"title": a.title, "severity": a.severity, "message": a.message, "date": a.created_at.strftime("%Y-%m-%d")}
+            for a in alerts
+        ]
+
+        observations = default_observations
+        recommendations = default_recommendations
+        ai_generated = False
+
+        if settings.GEMINI_API_KEY and GENAI_AVAILABLE:
+            try:
+                client = genai.Client(api_key=settings.GEMINI_API_KEY)
+                context_payload = {
+                    "patient_age": overview.get("age"),
+                    "condition": overview.get("condition"),
+                    "cognitive_retention_index": overview.get("cognitive_retention_index"),
+                    "cri_trend": overview.get("cri_trend"),
+                    "avg_reaction_ms": overview.get("avg_reaction_ms"),
+                    "avg_accuracy_pct": overview.get("avg_accuracy_pct"),
+                    "fatigue_risk_level": overview.get("fatigue_risk_level"),
+                    "total_sessions": overview.get("total_sessions"),
+                    "total_minutes_played": overview.get("total_minutes_played"),
+                    "active_alerts": active_alerts[:5],
+                }
+                interaction = client.interactions.create(
+                    model=settings.GEMINI_MODEL,
+                    system_instruction=(
+                        "You are a supportive geriatric neurology clinical-documentation assistant. "
+                        "Synthesize longitudinal cognitive exercise metrics into 3 clear clinical_observations and "
+                        "3 practical, empathetic caregiver recommendations. Be accurate to the provided numbers, "
+                        "avoid diagnosing or claiming disease cure, and keep each bullet to 1-2 sentences."
+                    ),
+                    input=f"Patient longitudinal metrics (JSON):\n{json.dumps(context_payload, indent=2)}",
+                    response_format={
+                        "type": "text",
+                        "mime_type": "application/json",
+                        "schema": ClinicalReportInsights.model_json_schema(),
+                    },
+                )
+                if interaction.output_text:
+                    parsed = ClinicalReportInsights.model_validate_json(interaction.output_text)
+                    if parsed.clinical_observations and parsed.recommendations:
+                        observations = parsed.clinical_observations[:4]
+                        recommendations = parsed.recommendations[:4]
+                        ai_generated = True
+            except Exception as e:
+                print(f"[AnalyticsEngine] Gemini report synthesis failed, using deterministic summary: {e}")
+
         report = {
             "report_id": f"REP-{user_id}-{datetime.datetime.utcnow().strftime('%Y%m%d%H%M')}",
             "generated_at": datetime.datetime.utcnow().strftime("%B %d, %Y - %H:%M UTC"),
+            "ai_generated": ai_generated,
             "patient": {
                 "name": overview.get("user_name"),
                 "age": overview.get("age"),
@@ -226,19 +304,8 @@ class AnalyticsEngine:
                 "total_monitored_sessions": overview.get("total_sessions"),
                 "total_therapy_time": f"{overview.get('total_minutes_played')} minutes",
             },
-            "clinical_observations": [
-                f"Cognitive Retention Index currently stands at {overview.get('cognitive_retention_index')}/100, showing a '{overview.get('cri_trend')}' trajectory.",
-                f"Reaction motor latency averages {overview.get('avg_reaction_ms')} ms with an overall recall accuracy of {overview.get('avg_accuracy_pct')}%.",
-                f"Computer vision engagement monitoring notes a '{overview.get('fatigue_risk_level')}' fatigue profile during morning exercise blocks."
-            ],
-            "recommendations": [
-                "Maintain consistent daily 10-minute reminiscence therapy sessions to reinforce autobiographical pathways.",
-                "Optimal cognitive alertness observed between 9:30 AM and 11:30 AM; schedule demanding recall tasks in this window.",
-                "Bring this report to the next scheduled geriatric neurological follow-up."
-            ],
-            "active_alerts": [
-                {"title": a.title, "severity": a.severity, "message": a.message, "date": a.created_at.strftime("%Y-%m-%d")}
-                for a in alerts
-            ]
+            "clinical_observations": observations,
+            "recommendations": recommendations,
+            "active_alerts": active_alerts,
         }
         return report

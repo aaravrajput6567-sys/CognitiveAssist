@@ -151,12 +151,12 @@ function initFaceIDAuth() {
 
       setTimeout(() => {
         if (!isScanning) return;
-        if (statusText) statusText.textContent = "Matching biometric vector against Eleanor Vance...";
+        if (statusText) statusText.textContent = "Matching biometric vector against Meera Sharma...";
       }, 1400);
 
       setTimeout(() => {
         if (!isScanning) return;
-        executeSuccessfulFaceMatch("Eleanor Vance", "senior", "user_eleanor_001");
+        executeSuccessfulFaceMatch("Meera Sharma", "senior", "user_meera_001");
       }, 2100);
 
     } catch (err) {
@@ -182,12 +182,12 @@ function initFaceIDAuth() {
 
     setTimeout(() => {
       if (!isScanning) return;
-      if (statusText) statusText.textContent = "Biometric vector matched: Eleanor Vance (99.4%)";
+      if (statusText) statusText.textContent = "Biometric vector matched: Meera Sharma (99.4%)";
     }, 600);
 
     setTimeout(() => {
       if (!isScanning) return;
-      executeSuccessfulFaceMatch("Eleanor Vance", "senior", "user_eleanor_001");
+      executeSuccessfulFaceMatch("Meera Sharma", "senior", "user_meera_001");
     }, 1200);
   }
 
@@ -263,7 +263,7 @@ function initClinicalAuth() {
   // Pre-fill demo credentials
   if (autofillBtn) {
     autofillBtn.addEventListener("click", () => {
-      if (emailInput) emailInput.value = "dr.chen@memorycare.org";
+      if (emailInput) emailInput.value = "dr.nair@memorycare.org";
       if (passwordInput) passwordInput.value = "ClinicalPass2026!";
       if (roleSelect) roleSelect.value = "physician";
       hideError();
@@ -315,13 +315,13 @@ function initClinicalAuth() {
       if (submitBtn) submitBtn.disabled = true;
       if (submitBtnText) submitBtnText.textContent = "Verifying Clinical License & Session...";
 
-      const doctorName = email.includes("chen")
-        ? "Dr. Richard Chen, MD"
-        : (role === "caregiver" ? "Sarah Jenkins (Caregiver)" : "Authorized Clinical Caregiver");
+      const doctorName = email.includes("nair") || email.includes("chen")
+        ? "Dr. Rajesh Nair, MD"
+        : (role === "caregiver" ? "Ananya Sharma (Caregiver)" : "Authorized Clinical Caregiver");
 
       localStorage.setItem("ca_user_role", "clinical");
       localStorage.setItem("ca_user_name", doctorName);
-      localStorage.setItem("ca_user_id", "clinician_chen_042");
+      localStorage.setItem("ca_user_id", "clinician_nair_042");
       localStorage.setItem("ca_clinical_department", role);
       localStorage.setItem("ca_auth_method", "credentials");
       localStorage.setItem("ca_login_time", new Date().toISOString());

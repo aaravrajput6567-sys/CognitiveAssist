@@ -32,16 +32,12 @@ export const TrialContainer: React.FC<TrialContainerProps> = ({
   const [completedEvents, setCompletedEvents] = useState<TrialEvent[]>([]);
   const [sessionStartTime] = useState<number>(Date.now());
 
-  // Determine current routine
   const routine = activeRoutines[currentTrialIndex % activeRoutines.length];
-
-  // Check if session has trouble so far
   const sessionHasTrouble =
     completedResults.filter((r) => r.s_i < 0.5 || r.distressTriggered).length >= 2;
 
   const isFinalTrial = currentTrialIndex === totalTrials - 1;
 
-  // Compute trial delta (with micro-adjustment / guaranteed easy final trial)
   const effectiveDelta = getInterTrialDelta(
     currentDelta,
     false,
@@ -49,17 +45,11 @@ export const TrialContainer: React.FC<TrialContainerProps> = ({
     sessionHasTrouble
   );
 
-  // Generate trial content for effective delta
   const trialContent = generateTrialContent(routine, effectiveDelta);
   const trialId = `trial_${currentTrialIndex + 1}`;
 
-  const handleEncodingComplete = () => {
-    setPhase('retention');
-  };
-
-  const handleRetentionComplete = () => {
-    setPhase('retrieval');
-  };
+  const handleEncodingComplete = () => setPhase('retention');
+  const handleRetentionComplete = () => setPhase('retrieval');
 
   const handleRetrievalComplete = async (result: TrialResult, event: TrialEvent) => {
     await storageService.saveTrialEvent(event);
@@ -69,7 +59,6 @@ export const TrialContainer: React.FC<TrialContainerProps> = ({
     setCompletedResults(updatedResults);
     setCompletedEvents(updatedEvents);
 
-    // Micro-adjust delta for next trial if distress triggered
     if (result.distressTriggered) {
       setCurrentDelta(Math.max(0.0, currentDelta - 0.04));
     }
@@ -78,7 +67,6 @@ export const TrialContainer: React.FC<TrialContainerProps> = ({
       setCurrentTrialIndex(currentTrialIndex + 1);
       setPhase('encoding');
     } else {
-      // Session finished!
       onSessionComplete(updatedResults, updatedEvents);
     }
   };
@@ -89,25 +77,27 @@ export const TrialContainer: React.FC<TrialContainerProps> = ({
 
   return (
     <div style={{ width: '100%' }}>
-      {/* Trial Progress Bar */}
-      <div
-        style={{
-          display: 'flex',
-          justifyContent: 'space-between',
-          alignItems: 'center',
-          padding: 'var(--space-sm) var(--space-md)',
-          backgroundColor: 'var(--bg-surface)',
-          borderBottom: '2px solid var(--border-subtle)',
-          fontSize: 'var(--font-small)',
-          fontWeight: 600,
-        }}
-      >
-        <span style={{ color: 'var(--accent)' }}>
-          Routine {currentTrialIndex + 1} of {totalTrials}
+      {/* Clean Phase Progress Bar */}
+      <div className="mrb-progress-bar">
+        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800, color: 'var(--text-main)' }}>
+          Routine {currentTrialIndex + 1} of {totalTrials} — {routine.defaultTitle}
         </span>
-        <span style={{ color: 'var(--text-muted)' }}>
-          Phase: {phase.toUpperCase()}
-        </span>
+
+        <div className="mrb-phase-pills" aria-label="Current activity step">
+          <span className={`mrb-phase-pill ${phase === 'encoding' ? 'active' : 'done'}`}>
+            1. Watch Steps
+          </span>
+          <span
+            className={`mrb-phase-pill ${
+              phase === 'retention' ? 'active' : phase === 'retrieval' ? 'done' : ''
+            }`}
+          >
+            2. Quick Hello
+          </span>
+          <span className={`mrb-phase-pill ${phase === 'retrieval' ? 'active' : ''}`}>
+            3. Put in Order
+          </span>
+        </div>
       </div>
 
       {phase === 'encoding' && (

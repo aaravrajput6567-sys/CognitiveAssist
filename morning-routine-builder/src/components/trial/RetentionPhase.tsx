@@ -21,18 +21,15 @@ export const RetentionPhase: React.FC<RetentionPhaseProps> = ({
   const [selectedOptionId, setSelectedOptionId] = useState<string | null>(null);
   const [isDelayMet, setIsDelayMet] = useState(false);
 
-  // Pick a neighbor question deterministically per trial
   const question: NeighborQuestion =
     NEIGHBOR_DISTRACTORS[trialIndex % NEIGHBOR_DISTRACTORS.length];
 
   const delaySeconds = getRetentionDelaySeconds(delta);
 
   useEffect(() => {
-    // Speak Martha's friendly greeting
     const fullSpeech = `${question.contextText}. ${question.questionText}`;
     speechService.speak(fullSpeech);
 
-    // Background delay threshold: NO countdown visible to user
     const timer = setTimeout(() => {
       setIsDelayMet(true);
     }, delaySeconds * 1000);
@@ -46,65 +43,38 @@ export const RetentionPhase: React.FC<RetentionPhaseProps> = ({
   };
 
   return (
-    <div className="main-content" style={{ alignItems: 'center', justifyContent: 'center', minHeight: '65vh' }}>
+    <div className="main-content" style={{ alignItems: 'center', justifyContent: 'center' }}>
       <div
+        className="mrb-card"
         style={{
-          width: '100%',
-          maxWidth: '750px',
-          padding: 'var(--space-xl) var(--space-md)',
-          backgroundColor: 'var(--bg-surface)',
-          borderRadius: 'var(--radius-lg)',
-          border: '3px solid var(--border-strong)',
+          maxWidth: '720px',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: 'var(--space-lg)',
+          gap: 'var(--space-md)',
           textAlign: 'center',
         }}
       >
-        {/* Neighbor Greeting Banner */}
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)' }}>
-          <div
-            style={{
-              width: '56px',
-              height: '56px',
-              borderRadius: 'var(--radius-pill)',
-              backgroundColor: 'var(--bg-surface-elevated)',
-              display: 'flex',
-              alignItems: 'center',
-              justifyContent: 'center',
-              color: 'var(--accent)',
-            }}
-          >
-            <UserCheck size={36} />
-          </div>
-          <div style={{ textAlign: 'left' }}>
-            <h3 style={{ fontSize: 'var(--font-subheading)', color: 'var(--text-main)', margin: 0 }}>
-              Neighbor Martha
-            </h3>
-            <span style={{ fontSize: 'var(--font-small)', color: 'var(--text-muted)' }}>
-              A friendly neighborly hello
-            </span>
-          </div>
+        <div className="mrb-pill-tag" style={{ background: 'var(--bg-green-tint)' }}>
+          <UserCheck size={18} />
+          <span>Neighbor Savitri stopped by</span>
         </div>
 
-        {/* Narrative Context & Friendly Question */}
-        <p style={{ fontSize: 'var(--font-base)', color: 'var(--text-muted)', fontStyle: 'italic', maxWidth: '600px' }}>
-          "{question.contextText}"
+        <p style={{ fontSize: '0.98rem', color: 'var(--text-muted)', fontStyle: 'italic', maxWidth: '560px' }}>
+          “{question.contextText}”
         </p>
 
-        <h2 style={{ fontSize: 'var(--font-heading)', color: 'var(--text-main)', lineHeight: 1.3, maxWidth: '650px' }}>
+        <h2 style={{ fontSize: 'var(--font-heading)', lineHeight: 1.25, maxWidth: '620px' }}>
           {question.questionText}
         </h2>
 
-        {/* Interactive Choices (No rush, friendly choices) */}
         <div
           style={{
             display: 'grid',
-            gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-            gap: 'var(--space-md)',
+            gridTemplateColumns: 'repeat(auto-fit, minmax(175px, 1fr))',
+            gap: '0.85rem',
             width: '100%',
-            maxWidth: '650px',
+            maxWidth: '620px',
           }}
         >
           {question.options.map((option) => {
@@ -118,58 +88,61 @@ export const RetentionPhase: React.FC<RetentionPhaseProps> = ({
                   display: 'flex',
                   flexDirection: 'column',
                   alignItems: 'center',
-                  gap: 'var(--space-sm)',
-                  padding: 'var(--space-md)',
+                  gap: '0.6rem',
+                  padding: '1rem',
                   borderRadius: 'var(--radius-md)',
-                  backgroundColor: isSelected ? 'var(--bg-surface-elevated)' : 'var(--bg-card)',
-                  border: isSelected ? '4px solid var(--accent)' : '3px solid var(--border-strong)',
+                  background: isSelected ? 'var(--bg-yellow-tint)' : 'var(--bg-card)',
+                  border: '2.5px solid var(--border-strong)',
+                  boxShadow: isSelected ? 'var(--shadow-card)' : 'var(--shadow-subtle)',
                   cursor: 'pointer',
                   color: 'var(--text-main)',
-                  transition: 'all 0.15s ease',
-                  boxShadow: isSelected ? '0 0 0 4px var(--halo-glow)' : 'none',
+                  transform: isSelected ? 'translate(-1.5px, -1.5px)' : 'none',
+                  transition: 'transform 0.14s ease, box-shadow 0.14s ease, background 0.14s ease',
                 }}
               >
                 <div
                   style={{
-                    width: '64px',
-                    height: '64px',
-                    borderRadius: 'var(--radius-pill)',
-                    backgroundColor: 'var(--bg-surface)',
+                    width: '54px',
+                    height: '54px',
+                    borderRadius: 'var(--radius-md)',
+                    background: 'var(--bg-surface-elevated)',
+                    border: '2px solid var(--border-strong)',
                     display: 'flex',
                     alignItems: 'center',
                     justifyContent: 'center',
                     color: option.color || 'var(--brand-blue)',
                   }}
                 >
-                  <IconRenderer name={option.iconKey} size={36} />
+                  <IconRenderer name={option.iconKey} size={30} />
                 </div>
-                <span style={{ fontSize: 'var(--font-card)', fontWeight: 600 }}>{option.label}</span>
-                {isSelected && <Heart size={24} color="var(--accent)" fill="var(--accent)" />}
+                <span style={{ fontFamily: 'var(--font-display)', fontSize: '1.02rem', fontWeight: 800 }}>
+                  {option.label}
+                </span>
+                {isSelected && <Heart size={20} color="#D97706" fill="#F4B840" />}
               </button>
             );
           })}
         </div>
 
-        {/* Transition button becomes active once minimum delay has passed */}
         {isDelayMet ? (
-          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: 'var(--space-sm)', marginTop: 'var(--space-sm)' }}>
+          <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.45rem', marginTop: '0.25rem' }}>
             <Button
               variant="primary"
               size="large"
               onClick={onComplete}
-              style={{ minWidth: '320px' }}
+              style={{ minWidth: '280px' }}
             >
               <span>{i18n.t('retention.ready_button')}</span>
-              <ArrowRight size={28} />
+              <ArrowRight size={22} />
             </Button>
-            <span style={{ fontSize: 'var(--font-small)', color: 'var(--text-dim)' }}>
-              Take your time. Whenever you are ready to recall the steps.
+            <span style={{ fontSize: '0.88rem', color: 'var(--text-dim)' }}>
+              Take your time whenever you are ready to recall the steps.
             </span>
           </div>
         ) : (
-          <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-sm)', color: 'var(--text-dim)', fontSize: 'var(--font-small)' }}>
-            <Sparkles size={22} color="var(--accent)" />
-            <span>Relax and enjoy Martha’s question. No rush at all.</span>
+          <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', color: 'var(--text-dim)', fontSize: '0.9rem', fontWeight: 600 }}>
+            <Sparkles size={18} color="#D97706" />
+            <span>Enjoy Savitri’s question — no rush at all.</span>
           </div>
         )}
       </div>

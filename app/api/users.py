@@ -19,7 +19,7 @@ def get_active_user(db: Session = Depends(get_db)):
     user = db.query(User).first()
     if not user:
         user = User(
-            full_name="Eleanor Vance",
+            full_name="Meera Sharma",
             age=76,
             condition_stage="Mild Cognitive Impairment (Early)",
             preferred_font_size="large",

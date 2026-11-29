@@ -23,100 +23,68 @@ export const SessionWrapUp: React.FC<SessionWrapUpProps> = ({
   }, [completedTrialsCount]);
 
   return (
-    <div className="main-content" style={{ alignItems: 'center', justifyContent: 'center', minHeight: '65vh', textAlign: 'center' }}>
+    <div className="main-content" style={{ alignItems: 'center', justifyContent: 'center', textAlign: 'center' }}>
       <div
+        className="mrb-card"
         style={{
-          width: '100%',
-          maxWidth: '700px',
-          padding: 'var(--space-xl) var(--space-md)',
-          backgroundColor: 'var(--bg-surface)',
-          borderRadius: 'var(--radius-lg)',
-          border: '3px solid var(--border-strong)',
+          maxWidth: '640px',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: 'var(--space-lg)',
-          boxShadow: '0 8px 32px rgba(0, 0, 0, 0.25)',
+          gap: 'var(--space-md)',
         }}
       >
-        {/* Warm celebration badge */}
         <div
-          style={{
-            width: '100px',
-            height: '100px',
-            borderRadius: 'var(--radius-pill)',
-            backgroundColor: 'var(--bg-surface-elevated)',
-            display: 'flex',
-            alignItems: 'center',
-            justifyContent: 'center',
-            color: 'var(--accent)',
-            border: '4px solid var(--accent)',
-          }}
+          className="mrb-icon-badge"
+          style={{ width: '88px', height: '88px', background: 'var(--bg-green-tint)', color: 'var(--success-glow)' }}
         >
-          <Award size={64} />
+          <Award size={50} />
         </div>
 
-        <h1 style={{ fontSize: 'var(--font-heading)', color: 'var(--text-main)', lineHeight: 1.2 }}>
+        <h1 style={{ fontSize: 'var(--font-heading)', lineHeight: 1.2 }}>
           {i18n.t('wrapup.title')}
         </h1>
 
-        {/* Positive progress feel: only routines completed, NO clinical scores */}
         <div
+          className="mrb-pill-tag"
           style={{
-            display: 'inline-flex',
-            alignItems: 'center',
-            gap: 'var(--space-sm)',
-            padding: '12px 24px',
-            borderRadius: 'var(--radius-pill)',
-            backgroundColor: 'var(--bg-card)',
-            border: '2px solid var(--brand-blue)',
-            color: 'var(--text-main)',
-            fontSize: 'var(--font-subheading)',
-            fontWeight: 700,
+            background: 'var(--bg-green-tint)',
+            padding: '0.55rem 1.25rem',
+            fontSize: '1.05rem',
           }}
         >
-          <CheckCircle2 size={32} color="var(--success-glow)" />
+          <CheckCircle2 size={22} color="var(--success-glow)" />
           <span>
             {completedTrialsCount} of {totalTrialsCount} morning routines completed
           </span>
         </div>
 
-        <p
-          style={{
-            fontSize: 'var(--font-base)',
-            color: 'var(--text-muted)',
-            maxWidth: '580px',
-            lineHeight: 1.6,
-          }}
-        >
+        <p style={{ fontSize: '1rem', color: 'var(--text-muted)', maxWidth: '520px' }}>
           {i18n.t('wrapup.encouragement')}
         </p>
 
-        <div style={{ display: 'flex', alignItems: 'center', gap: 'var(--space-xs)', color: 'var(--accent)' }}>
-          <Heart size={28} fill="var(--accent)" />
-          <span style={{ fontSize: 'var(--font-small)', fontWeight: 600 }}>
-            {i18n.t('wrapup.progress_note', { count: completedTrialsCount })}
-          </span>
+        <div style={{ display: 'flex', alignItems: 'center', gap: '0.45rem', color: '#D97706', fontWeight: 700, fontSize: '0.9rem' }}>
+          <Heart size={18} fill="#F4B840" />
+          <span>{i18n.t('wrapup.progress_note', { count: completedTrialsCount })}</span>
         </div>
 
-        {/* Action Buttons */}
         <div
           style={{
             display: 'flex',
-            flexDirection: 'column',
-            gap: 'var(--space-sm)',
+            flexWrap: 'wrap',
+            justifyContent: 'center',
+            gap: '0.75rem',
             width: '100%',
-            maxWidth: '450px',
-            marginTop: 'var(--space-sm)',
+            marginTop: '0.25rem',
           }}
         >
           <Button variant="primary" size="large" onClick={onReturnHome}>
-            <Home size={30} />
-            <span>Return to Welcome Screen</span>
+            <Home size={22} />
+            <span>Back to Start</span>
           </Button>
 
-          <Button variant="secondary" onClick={onRestart}>
-            <RotateCcw size={24} />
+          <Button variant="secondary" size="large" onClick={onRestart}>
+            <RotateCcw size={20} />
             <span>Practice Again</span>
           </Button>
         </div>

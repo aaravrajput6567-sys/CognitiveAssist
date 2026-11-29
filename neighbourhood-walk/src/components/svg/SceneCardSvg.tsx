@@ -317,7 +317,7 @@ export const SceneCardSvg: React.FC<SceneCardSvgProps> = ({
           <g transform="translate(0, -46)">
             <rect x="-36" y="-12" width="72" height="24" rx="12" fill="#ffffff" stroke="#1c1917" strokeWidth="2" />
             <text x="0" y="4" textAnchor="middle" fontSize="12" fontWeight="bold" fill="#1c1917">
-              Arthur 🚶
+              Mohan 🚶
             </text>
           </g>
         </g>
@@ -327,7 +327,7 @@ export const SceneCardSvg: React.FC<SceneCardSvgProps> = ({
           <g transform="translate(250, 465)" className="animate-fade-in">
             <rect x="0" y="0" width="300" height="44" rx="22" fill="#047857" stroke="#ffffff" strokeWidth="3" />
             <text x="150" y="28" textAnchor="middle" fontSize="18" fontWeight="bold" fill="#ffffff" fontFamily="sans-serif">
-              Arthur is walking forward...
+              Mohan is walking forward...
             </text>
           </g>
         )}

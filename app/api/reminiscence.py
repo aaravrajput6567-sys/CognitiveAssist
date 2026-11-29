@@ -67,7 +67,7 @@ async def upload_memory_photo(
     """
     user = db.query(User).filter(User.id == user_id).first()
     if not user:
-        user = User(id=user_id, full_name="Eleanor Vance")
+        user = User(id=user_id, full_name="Meera Sharma")
         db.add(user)
         db.commit()
 

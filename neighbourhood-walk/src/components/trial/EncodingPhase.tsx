@@ -181,7 +181,7 @@ export const EncodingPhase: React.FC<EncodingPhaseProps> = ({
           onClick={advanceStep}
           className="w-full sm:w-auto min-w-[300px] shadow-xl py-5 text-2xl font-bold"
         >
-          {isMoving ? 'Arthur is walking forward...' : `Follow the green arrow (${turnLabel}) →`}
+          {isMoving ? 'Mohan is walking forward...' : `Follow the green arrow (${turnLabel}) →`}
         </Button>
       </div>
     </div>

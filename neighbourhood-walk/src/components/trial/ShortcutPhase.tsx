@@ -237,7 +237,7 @@ export const ShortcutPhase: React.FC<ShortcutPhaseProps> = ({
       </h2>
 
       <p className="text-xl text-stone-600 dark:text-stone-300 mb-4 font-medium">
-        Guide Arthur along the connected cobblestone streets from START to GOAL.
+        Guide Mohan along the connected cobblestone streets from START to GOAL.
       </p>
 
       {/* Support / Hint Banner */}
@@ -295,7 +295,7 @@ export const ShortcutPhase: React.FC<ShortcutPhaseProps> = ({
           {/* Quick Tap Buttons for Adjacent Connected Landmarks in 3D Mode */}
           <div className="mt-4 p-4 rounded-2xl bg-amber-50 dark:bg-stone-800/80 border-2 border-amber-200 dark:border-stone-700">
             <div className="text-lg font-bold text-stone-800 dark:text-stone-200 mb-3">
-              Where should Arthur walk next?
+              Where should Mohan walk next?
             </div>
             <div className="flex flex-wrap justify-center gap-3">
               {adjacentNeighborIds.map((nbrId) => {
@@ -376,7 +376,7 @@ export const ShortcutPhase: React.FC<ShortcutPhaseProps> = ({
             </h3>
 
             <p className="text-xl text-stone-600 dark:text-stone-300 mb-6 font-medium">
-              Brilliant spatial reasoning! You guided Arthur safely straight to the {goalLandmark?.name}!
+              Brilliant spatial reasoning! You guided Mohan safely straight to the {goalLandmark?.name}!
             </p>
 
             <div className="grid grid-cols-2 gap-4 mb-6 text-left">

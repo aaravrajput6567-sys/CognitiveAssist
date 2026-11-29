@@ -1,8 +1,6 @@
 /**
  * Neighbourhood Walk - Main Application Container
- *
- * Spatial-navigation memory game for older adults with mild cognitive impairment.
- * Research prototype. Fully client-side, on-device data persistence.
+ * Matched to CognitiveAssist Warm Retro-Flat Design System
  */
 
 import React, { useState, useEffect, useRef } from 'react';
@@ -25,17 +23,12 @@ import { WelcomeScreen } from './components/onboarding/WelcomeScreen';
 import { CalibrationBlock } from './components/onboarding/CalibrationBlock';
 import { TrialContainer } from './components/trial/TrialContainer';
 import { SessionWrapUp } from './components/wrapup/SessionWrapUp';
-import { PersistentFooter } from './components/common/PersistentFooter';
 import { LiveAnnouncer } from './components/common/LiveAnnouncer';
-import { CaregiverPINModal } from './components/caregiver/CaregiverPINModal';
-import { CaregiverPortal } from './components/caregiver/CaregiverPortal';
-import { GuideCharacterSvg } from './components/svg/GuideCharacterSvg';
-import { Volume2, VolumeX, Home } from 'lucide-react';
+import { ArrowLeft, Home } from 'lucide-react';
 
 type ScreenState = 'welcome' | 'calibration' | 'trial' | 'wrapup';
 
 export const App: React.FC = () => {
-  // Settings & Accessibility
   const [settings, setSettings] = useState<CaregiverSettings>({
     pin: '1234',
     nickname: 'Walker',
@@ -43,6 +36,10 @@ export const App: React.FC = () => {
     sessionTrials: 5,
     baselineLambda: null,
   });
+
+  const [isDarkTheme, setIsDarkTheme] = useState<boolean>(
+    () => localStorage.getItem('ca_theme') === 'dark'
+  );
 
   // Session State
   const [screen, setScreen] = useState<ScreenState>('welcome');
@@ -68,13 +65,21 @@ export const App: React.FC = () => {
   const [currentShortcut, setCurrentShortcut] = useState<ShortcutProblem | null>(null);
   const [currentTaskType, setCurrentTaskType] = useState<TaskType>('retrace');
 
-  // Caregiver Modals
-  const [isPinModalOpen, setIsPinModalOpen] = useState<boolean>(false);
-  const [isPortalOpen, setIsPortalOpen] = useState<boolean>(false);
-
   // Live Announcer Text
   const [announcement, setAnnouncement] = useState<string>('');
   const sessionStartTimeRef = useRef<number>(Date.now());
+
+  // Sync font size & theme with CognitiveAssist portal preferences
+  useEffect(() => {
+    const portalFont = localStorage.getItem('ca_font_size') || 'font-standard';
+    document.documentElement.classList.remove('font-standard', 'font-large', 'font-xl');
+    document.documentElement.classList.add(portalFont);
+  }, []);
+
+  useEffect(() => {
+    document.body.classList.toggle('dark-theme', isDarkTheme);
+    localStorage.setItem('ca_theme', isDarkTheme ? 'dark' : 'light');
+  }, [isDarkTheme]);
 
   // Load Initial Settings & Difficulty from IndexedDB
   useEffect(() => {
@@ -92,12 +97,10 @@ export const App: React.FC = () => {
     initialize();
   }, []);
 
-  // Update speech synthesis state when setting changes
   useEffect(() => {
     speechService.setEnabled(settings.accessibility.speechEnabled);
   }, [settings.accessibility.speechEnabled]);
 
-  // Start a new session
   const handleStartSession = () => {
     const newSessionId = `session_${Date.now()}`;
     setSessionId(newSessionId);
@@ -106,7 +109,6 @@ export const App: React.FC = () => {
     setCurrentTrialIdx(0);
     sessionStartTimeRef.current = Date.now();
 
-    // If we don't have a calibration baseline yet, run calibration
     if (!settings.baselineLambda) {
       setScreen('calibration');
     } else {
@@ -128,14 +130,9 @@ export const App: React.FC = () => {
     prepareAndStartTrial(0, delta, sessionId);
   };
 
-  /**
-   * Generates town graph, route, and task for trial index i
-   */
   const prepareAndStartTrial = (trialIndex: number, currentDelta: number, activeSessionId: string) => {
     const totalSessionTrials = settings.sessionTrials || 5;
     const isFinalTrial = trialIndex === totalSessionTrials - 1;
-
-    // The final trial is always guaranteed to be an easy, successful trial
     const effectiveDelta = isFinalTrial ? 0.15 : currentDelta;
 
     const seed = Math.abs(
@@ -146,10 +143,8 @@ export const App: React.FC = () => {
 
     const dim = DIFFICULTY_CONFIG.getGridDimension(effectiveDelta);
     const townGraph = generateTownGraph(dim, seed);
-
     const decisionPointsL = DIFFICULTY_CONFIG.getDecisionPoints(effectiveDelta);
 
-    // Determine task type (delta >= 0.5 allows shortcut trials, ~40% probability; final trial is always retrace)
     const isShortcutTrial =
       !isFinalTrial &&
       effectiveDelta >= 0.50 &&
@@ -188,7 +183,6 @@ export const App: React.FC = () => {
     if (nextTrialIndex < totalSessionTrials) {
       prepareAndStartTrial(nextTrialIndex, delta, sessionId);
     } else {
-      // Completed full session! Compute CT_k and update difficulty
       finishSession(updatedScores);
     }
   };
@@ -235,52 +229,69 @@ export const App: React.FC = () => {
     storageService.saveSettings(updated);
   };
 
-  // Determine container classes based on accessibility configuration
-  const themeClass = `theme-${settings.accessibility.contrastTheme}`;
-  const fontClass = `font-scale-${settings.accessibility.fontSize}`;
+  const themeClass = isDarkTheme ? 'theme-high-contrast-dark' : 'theme-warm-light';
 
   return (
-    <div className={`min-h-screen flex flex-col justify-between ${themeClass} ${fontClass} transition-colors duration-300`}>
-      {/* Top Application Header */}
-      <header
-        className="w-full bg-white dark:bg-stone-900 border-b-2 border-stone-200 dark:border-stone-800 px-4 py-3 select-none"
-        role="banner"
-      >
-        <div className="max-w-4xl mx-auto flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <GuideCharacterSvg size={44} expression="happy" />
+    <div className={`min-h-screen flex flex-col ${themeClass} ca-app-shell`}>
+      {/* CognitiveAssist-Unified Sticky Header */}
+      <header className="ca-app-header" role="banner">
+        <div className="ca-header-left">
+          <a href="/app" className="ca-back-hub-btn" title="Back to CognitiveAssist Games Hub">
+            <ArrowLeft size={18} />
+            <span>Back to Games Hub</span>
+          </a>
+
+          <div className="ca-brand-wrap">
+            <div className="ca-logo-badge" aria-hidden="true">🧭</div>
             <div>
-              <span className="text-xl sm:text-2xl font-extrabold text-amber-900 dark:text-amber-300">
-                Neighbourhood Walk
-              </span>
+              <span className="ca-brand-title">Neighbourhood Walk</span>
               {screen === 'trial' && (
-                <span className="ml-3 text-sm sm:text-base font-bold px-3 py-1 rounded-full bg-amber-100 dark:bg-stone-800 text-amber-800 dark:text-amber-300">
+                <span className="ca-walk-pill">
                   Walk {currentTrialIdx + 1} of {settings.sessionTrials || 5}
                 </span>
               )}
             </div>
           </div>
+        </div>
 
-          <div className="flex items-center gap-2">
-            {/* Audio narration quick toggle */}
+        <div className="ca-header-actions">
+          <button
+            type="button"
+            className="ca-theme-toggle"
+            role="switch"
+            aria-checked={isDarkTheme}
+            aria-label="Toggle dark and light theme"
+            onClick={() => setIsDarkTheme((prev) => !prev)}
+          >
+            <span className="ca-toggle-track">
+              <span aria-hidden="true">☀️</span>
+              <span aria-hidden="true">🌙</span>
+              <span className="ca-toggle-thumb" aria-hidden="true">
+                {isDarkTheme ? '🌙' : '☀️'}
+              </span>
+            </span>
+          </button>
+
+          <button
+            type="button"
+            onClick={handleSpeechToggle}
+            className={`ca-icon-btn ${settings.accessibility.speechEnabled ? 'active' : ''}`}
+            aria-label={settings.accessibility.speechEnabled ? 'Mute spoken voice' : 'Enable spoken voice'}
+          >
+            <span>{settings.accessibility.speechEnabled ? 'Voice: ON' : 'Voice: OFF'}</span>
+          </button>
+
+          {screen !== 'welcome' && (
             <button
-              onClick={handleSpeechToggle}
-              className="p-2.5 rounded-xl border-2 border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 transition-colors focus:ring-4 focus:ring-amber-400"
-              aria-label={settings.accessibility.speechEnabled ? 'Mute spoken voice' : 'Enable spoken voice'}
+              type="button"
+              onClick={() => setScreen('welcome')}
+              className="ca-icon-btn"
+              aria-label="Return to Walk Start"
+              title="Walk Start"
             >
-              {settings.accessibility.speechEnabled ? <Volume2 size={24} /> : <VolumeX size={24} />}
+              <Home size={18} />
             </button>
-
-            {screen !== 'welcome' && (
-              <button
-                onClick={() => setScreen('welcome')}
-                className="p-2.5 rounded-xl border-2 border-stone-300 dark:border-stone-700 hover:bg-stone-100 dark:hover:bg-stone-800 text-stone-700 dark:text-stone-300 transition-colors focus:ring-4 focus:ring-amber-400"
-                aria-label="Return to Welcome Screen"
-              >
-                <Home size={24} />
-              </button>
-            )}
-          </div>
+          )}
         </div>
       </header>
 
@@ -290,15 +301,7 @@ export const App: React.FC = () => {
 
         {screen === 'welcome' && (
           <WelcomeScreen
-            settings={settings.accessibility}
-            onUpdateSettings={(newPartial) => {
-              const updated = {
-                ...settings,
-                accessibility: { ...settings.accessibility, ...newPartial },
-              };
-              setSettings(updated);
-              storageService.saveSettings(updated);
-            }}
+            totalTrials={settings.sessionTrials || 5}
             onStartSession={handleStartSession}
           />
         )}
@@ -333,25 +336,6 @@ export const App: React.FC = () => {
           />
         )}
       </main>
-
-      {/* Mandatory Persistent Footer */}
-      <PersistentFooter onOpenCaregiver={() => setIsPinModalOpen(true)} />
-
-      {/* PIN Lock Authentication Dialog */}
-      <CaregiverPINModal
-        isOpen={isPinModalOpen}
-        onClose={() => setIsPinModalOpen(false)}
-        correctPin={settings.pin}
-        onAuthenticated={() => setIsPortalOpen(true)}
-      />
-
-      {/* Caregiver Portal (Analytics, Settings, Exports) */}
-      <CaregiverPortal
-        isOpen={isPortalOpen}
-        onClose={() => setIsPortalOpen(false)}
-        settings={settings}
-        onSaveSettings={(updated) => setSettings(updated)}
-      />
     </div>
   );
 };

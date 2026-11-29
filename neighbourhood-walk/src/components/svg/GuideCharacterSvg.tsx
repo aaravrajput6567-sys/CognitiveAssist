@@ -24,7 +24,7 @@ export const GuideCharacterSvg: React.FC<GuideCharacterSvgProps> = ({
       viewBox="0 0 100 100"
       className={`rounded-full bg-amber-100 dark:bg-stone-800 border-2 border-amber-300 dark:border-stone-600 ${className}`}
       role="img"
-      aria-label="Arthur, your friendly walking guide"
+      aria-label="Mohan, your friendly walking guide"
     >
       {/* Warm Background Aura */}
       <circle cx="50" cy="50" r="46" fill="#fef3c7" />

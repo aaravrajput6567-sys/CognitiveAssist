@@ -233,7 +233,7 @@ function initSimulator() {
         <span style="font-size: 1.4rem;">🚨</span>
         <div>
           <strong>Fatigue Threshold Exceeded! (EAR: ${ear} &bull; MAR: ${mar} &bull; Pitch: ${pitch}&deg;)</strong>:
-          Automated Adaptive Intervention Triggered: Countdown paused +15s, memory card grid auto-scaled down, gentle audio prompt queued: <em>"Take your time, Eleanor, you're doing great."</em>
+          Automated Adaptive Intervention Triggered: Countdown paused +15s, memory card grid auto-scaled down, gentle audio prompt queued: <em>"Take your time, Meera, you're doing great."</em>
         </div>
       `;
     }

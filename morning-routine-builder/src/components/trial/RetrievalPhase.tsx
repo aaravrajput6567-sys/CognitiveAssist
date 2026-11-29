@@ -221,16 +221,15 @@ export const RetrievalPhase: React.FC<RetrievalPhaseProps> = ({
   const cardMap = new Map(initialBank.map((c) => [c.id, c]));
 
   return (
-    <div className="main-content" style={{ gap: 'var(--space-md)' }}>
+    <div className="main-content">
+      <div className="mrb-card" style={{ display: 'flex', flexDirection: 'column', gap: 'var(--space-md)' }}>
       {/* Header and Instruction */}
-      <div style={{ textAlign: 'center' }}>
-        <span style={{ fontSize: 'var(--font-small)', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-          {routineTitle}
-        </span>
-        <h2 style={{ fontSize: 'var(--font-heading)', color: 'var(--text-main)', marginTop: '4px' }}>
+      <div style={{ textAlign: 'center', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.35rem' }}>
+        <span className="mrb-pill-tag">{routineTitle}</span>
+        <h2 style={{ fontSize: 'var(--font-heading)', marginTop: '0.2rem' }}>
           {i18n.t('retrieval.header')}
         </h2>
-        <p style={{ fontSize: 'var(--font-base)', color: 'var(--text-muted)' }}>
+        <p style={{ fontSize: '0.96rem', color: 'var(--text-muted)' }}>
           {i18n.t('retrieval.instruction')}
         </p>
       </div>
@@ -398,6 +397,7 @@ export const RetrievalPhase: React.FC<RetrievalPhaseProps> = ({
             );
           })}
         </div>
+      </div>
       </div>
     </div>
   );

@@ -571,7 +571,7 @@ export const TownScene3D: React.FC<TownScene3DProps> = ({
       {/* Walking Status Badge */}
       {isMoving && (
         <div className="absolute bottom-6 left-1/2 -translate-x-1/2 px-6 py-3 rounded-full bg-amber-500 text-stone-950 font-extrabold text-xl shadow-xl flex items-center gap-2 animate-pulse pointer-events-none">
-          <span>🚶 Arthur is walking down the street...</span>
+          <span>🚶 Mohan is walking down the street...</span>
         </div>
       )}
 

@@ -368,7 +368,7 @@ export const RetracePhase: React.FC<RetracePhaseProps> = ({
             </h3>
 
             <p className="text-xl text-stone-600 dark:text-stone-300 mb-6 font-medium">
-              You safely guided Arthur through every crossroad to the destination!
+              You safely guided Mohan through every crossroad to the destination!
             </p>
 
             <div className="grid grid-cols-2 gap-4 mb-6 text-left">

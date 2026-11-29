@@ -32,6 +32,7 @@ class AppController {
 
     const caregiverTab = document.getElementById("tab-caregiver");
     const seniorTab = document.getElementById("tab-senior");
+    const navTabsContainer = document.querySelector(".nav-tabs");
     const userRoleBadge = document.getElementById("user-role-badge");
     const userAvatarIcon = document.getElementById("user-avatar-icon");
     const userDisplayName = document.getElementById("user-display-name");
@@ -63,6 +64,7 @@ class AppController {
       // Under no circumstance should senior see clinical reports or telemetry.
       // =====================================================================
       if (caregiverTab) caregiverTab.style.display = "none";
+      if (navTabsContainer) navTabsContainer.style.display = "none";
       const caregiverSection = document.getElementById("view-caregiver");
       if (caregiverSection) {
         caregiverSection.style.display = "none";
@@ -73,7 +75,7 @@ class AppController {
         userRoleBadge.className = "user-role-badge badge-senior";
       }
       if (userAvatarIcon) userAvatarIcon.textContent = "👵";
-      if (userDisplayName) userDisplayName.textContent = this.userName || "Eleanor Vance";
+      if (userDisplayName) userDisplayName.textContent = this.userName || "Meera Sharma";
       if (userPortalTag) userPortalTag.textContent = "Senior Hub";
 
       // Always active senior portal
@@ -85,13 +87,14 @@ class AppController {
       // CLINICIAN / CAREGIVER ROLE
       // Has full clinical access and can also test/inspect senior games.
       // =====================================================================
+      if (navTabsContainer) navTabsContainer.style.display = "flex";
       if (caregiverTab) caregiverTab.style.display = "inline-flex";
 
       if (userRoleBadge) {
         userRoleBadge.className = "user-role-badge badge-clinical";
       }
       if (userAvatarIcon) userAvatarIcon.textContent = "🩺";
-      if (userDisplayName) userDisplayName.textContent = this.userName || "Dr. Richard Chen, MD";
+      if (userDisplayName) userDisplayName.textContent = this.userName || "Dr. Rajesh Nair, MD";
       if (userPortalTag) {
         userPortalTag.textContent =
           department === "caregiver" ? "Caregiver" : (department === "director" ? "Research Director" : "Clinical Lead");
@@ -239,14 +242,30 @@ class AppController {
 
     // 2. Font Size Scaler
     const fontBtn = document.getElementById("btn-toggle-font");
+    const applyFontClass = (fontClass) => {
+      document.documentElement.classList.remove(...this.fontSizes);
+      document.body.classList.remove(...this.fontSizes);
+      document.documentElement.classList.add(fontClass);
+      document.body.classList.add(fontClass);
+      localStorage.setItem("ca_font_size", fontClass);
+
+      if (fontBtn) {
+        const label = fontClass === "font-standard" ? "Font: A" : (fontClass === "font-large" ? "Font: A+" : "Font: A++");
+        fontBtn.textContent = label;
+        fontBtn.classList.toggle("active", fontClass !== "font-standard");
+      }
+    };
+
+    const savedFont = localStorage.getItem("ca_font_size");
+    if (savedFont && this.fontSizes.includes(savedFont)) {
+      this.currentFontIndex = this.fontSizes.indexOf(savedFont);
+      applyFontClass(savedFont);
+    }
+
     if (fontBtn) {
       fontBtn.addEventListener("click", () => {
-        document.body.classList.remove(...this.fontSizes);
         this.currentFontIndex = (this.currentFontIndex + 1) % this.fontSizes.length;
-        const newClass = this.fontSizes[this.currentFontIndex];
-        document.body.classList.add(newClass);
-        const label = newClass === "font-standard" ? "Font: A" : (newClass === "font-large" ? "Font: A+" : "Font: A++");
-        fontBtn.textContent = label;
+        applyFontClass(this.fontSizes[this.currentFontIndex]);
       });
     }
 

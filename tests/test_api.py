@@ -22,7 +22,7 @@ def test_get_active_user():
     res = client.get("/api/users/active")
     assert res.status_code == 200
     data = res.json()
-    assert data["full_name"] == "Eleanor Vance"
+    assert data["full_name"] == "Meera Sharma"
     assert data["baseline_reaction_ms"] > 0
 
 def test_game_session_flow():

@@ -13,7 +13,7 @@ export interface NeighborQuestion {
 export const NEIGHBOR_DISTRACTORS: NeighborQuestion[] = [
   {
     id: 'mug_choice',
-    contextText: 'Neighbor Martha leans over the garden fence with a warm smile.',
+    contextText: 'Neighbor Savitri leans over the garden fence with a warm smile.',
     questionText: 'Good morning! I just brewed some herbal tea. Which color mug is your favorite?',
     options: [
       { id: 'mug_blue', label: 'Sky Blue Mug', iconKey: 'Coffee', color: '#60A5FA' },
@@ -23,7 +23,7 @@ export const NEIGHBOR_DISTRACTORS: NeighborQuestion[] = [
   },
   {
     id: 'apple_count',
-    contextText: 'Neighbor Martha points gently up into her blossoming fruit tree.',
+    contextText: 'Neighbor Savitri points gently up into her blossoming fruit tree.',
     questionText: 'Look at the fresh apples on my branch! How many apples do you see here?',
     options: [
       { id: 'apples_2', label: 'Two apples', iconKey: 'Apple' },
@@ -33,7 +33,7 @@ export const NEIGHBOR_DISTRACTORS: NeighborQuestion[] = [
   },
   {
     id: 'flower_smell',
-    contextText: 'Martha holds up a small, fragrant bouquet from her morning stroll.',
+    contextText: 'Savitri holds up a small, fragrant bouquet from her morning stroll.',
     questionText: 'The morning flowers smell so lovely! Which blossom catches your eye today?',
     options: [
       { id: 'flower_rose', label: 'Pink Rose', iconKey: 'Flower2', color: '#F472B6' },
@@ -43,8 +43,8 @@ export const NEIGHBOR_DISTRACTORS: NeighborQuestion[] = [
   },
   {
     id: 'cat_pat',
-    contextText: 'Whiskers the ginger cat purrs softly by Martha’s garden bench.',
-    questionText: 'Whiskers came over to say hello! Where would he love a gentle scratch?',
+    contextText: 'Chiku the ginger cat purrs softly by Savitri’s garden bench.',
+    questionText: 'Chiku came over to say hello! Where would he love a gentle scratch?',
     options: [
       { id: 'pat_chin', label: 'Under his chin', iconKey: 'Smile' },
       { id: 'pat_ears', label: 'Behind his soft ears', iconKey: 'Heart' },

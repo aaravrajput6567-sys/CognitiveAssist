@@ -11,6 +11,45 @@ class CaregiverDashboard {
   }
 
   initEventListeners() {
+    // Sidebar section switcher
+    const sidebarButtons = document.querySelectorAll(".caregiver-nav-btn");
+    sidebarButtons.forEach(btn => {
+      btn.addEventListener("click", () => {
+        const sectionKey = btn.dataset.caregiverPanel;
+        if (sectionKey) this.switchSection(sectionKey);
+      });
+    });
+
+    // Collapsible sidebar toggle
+    const layoutEl = document.getElementById("caregiver-portal-layout");
+    const toggleSidebarBtn = document.getElementById("btn-toggle-sidebar");
+    const applySidebarCollapsed = (collapsed) => {
+      if (!layoutEl || !toggleSidebarBtn) return;
+      layoutEl.classList.toggle("sidebar-collapsed", collapsed);
+      toggleSidebarBtn.setAttribute("aria-expanded", collapsed ? "false" : "true");
+      toggleSidebarBtn.setAttribute("aria-label", collapsed ? "Expand sidebar" : "Collapse sidebar");
+      toggleSidebarBtn.setAttribute("title", collapsed ? "Expand sidebar" : "Collapse sidebar");
+      const chevron = toggleSidebarBtn.querySelector(".collapse-chevron");
+      if (chevron) chevron.textContent = collapsed ? "»" : "«";
+      localStorage.setItem("ca_sidebar_collapsed", collapsed ? "true" : "false");
+
+      window.setTimeout(() => {
+        Object.values(this.chartInstances).forEach(chart => {
+          if (chart && typeof chart.resize === "function") chart.resize();
+        });
+      }, 260);
+    };
+
+    if (localStorage.getItem("ca_sidebar_collapsed") === "true") {
+      applySidebarCollapsed(true);
+    }
+
+    if (toggleSidebarBtn && layoutEl) {
+      toggleSidebarBtn.addEventListener("click", () => {
+        applySidebarCollapsed(!layoutEl.classList.contains("sidebar-collapsed"));
+      });
+    }
+
     // Refresh button
     const refreshBtn = document.getElementById("btn-refresh-dashboard");
     if (refreshBtn) refreshBtn.addEventListener("click", () => this.loadAll());
@@ -31,6 +70,24 @@ class CaregiverDashboard {
     const printBtn = document.getElementById("btn-print-report");
     if (printBtn) {
       printBtn.addEventListener("click", () => window.print());
+    }
+  }
+
+  switchSection(sectionKey) {
+    document.querySelectorAll(".caregiver-nav-btn").forEach(btn => {
+      btn.classList.toggle("active", btn.dataset.caregiverPanel === sectionKey);
+    });
+
+    document.querySelectorAll(".caregiver-tab-panel").forEach(panel => {
+      panel.classList.toggle("active", panel.id === `caregiver-panel-${sectionKey}`);
+    });
+
+    if (sectionKey === "analytics") {
+      Object.values(this.chartInstances).forEach(chart => {
+        if (chart && typeof chart.resize === "function") {
+          chart.resize();
+        }
+      });
     }
   }
 
@@ -245,6 +302,9 @@ class CaregiverDashboard {
       const res = await fetch("/api/reminiscence/memories?user_id=1");
       const memories = await res.json();
 
+      const memoriesBadge = document.getElementById("sidebar-memories-count");
+      if (memoriesBadge) memoriesBadge.textContent = String(memories.length);
+
       grid.innerHTML = "";
       if (memories.length === 0) {
         grid.innerHTML = "<p class='text-muted'>No family memories uploaded yet. Use the form above to add one!</p>";
@@ -322,6 +382,12 @@ class CaregiverDashboard {
       const res = await fetch("/api/analytics/alerts?user_id=1");
       const alerts = await res.json();
 
+      const alertsBadge = document.getElementById("sidebar-alerts-count");
+      if (alertsBadge) {
+        const unresolvedCount = alerts.filter(a => !a.is_resolved).length;
+        alertsBadge.textContent = String(unresolvedCount > 0 ? unresolvedCount : alerts.length);
+      }
+
       list.innerHTML = "";
       if (alerts.length === 0) {
         list.innerHTML = "<p style='color:var(--text-muted); font-size:0.95rem;'>No pending clinical alerts. Cognitive health indicators are stable.</p>";
@@ -369,7 +435,10 @@ class CaregiverDashboard {
 
       content.innerHTML = `
         <div style="border-bottom: 2px solid var(--border-color); padding-bottom: 1rem; margin-bottom: 1rem;">
-          <h2 style="font-size:1.6rem; font-weight:800;">CognitiveAssist Clinical Summary Report</h2>
+          <div style="display:flex; justify-content:space-between; align-items:center; gap:0.75rem; flex-wrap:wrap;">
+            <h2 style="font-size:1.6rem; font-weight:800;">CognitiveAssist Clinical Summary Report</h2>
+            ${r.ai_generated ? `<span style="background:var(--accent-blue-bg, #eff6ff); color:var(--primary); border:1px solid var(--border-color); border-radius:999px; padding:0.2rem 0.65rem; font-size:0.78rem; font-weight:700;">✨ Synthesized with Gemini AI</span>` : ""}
+          </div>
           <p style="color:var(--text-muted); font-size:0.9rem;">Document ID: ${r.report_id} • Date: ${r.generated_at}</p>
         </div>
 

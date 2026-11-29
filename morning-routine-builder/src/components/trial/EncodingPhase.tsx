@@ -26,13 +26,9 @@ export const EncodingPhase: React.FC<EncodingPhaseProps> = ({
   useEffect(() => {
     if (!currentStep) return;
 
-    // Narrate step
-    const stepText = currentStep.defaultText;
-    speechService.speak(stepText);
+    speechService.speak(currentStep.defaultText);
 
-    // Auto-advance timer (default 4.0s)
     if (timerRef.current) window.clearTimeout(timerRef.current);
-
     timerRef.current = window.setTimeout(() => {
       advanceStep();
     }, DIFFICULTY_CONFIG.ENCODING_STEP_DURATION_SEC * 1000);
@@ -53,31 +49,24 @@ export const EncodingPhase: React.FC<EncodingPhaseProps> = ({
   };
 
   return (
-    <div className="main-content" style={{ alignItems: 'center', justifyContent: 'center', minHeight: '65vh' }}>
+    <div className="main-content" style={{ alignItems: 'center', justifyContent: 'center' }}>
       <div
+        className="mrb-card"
         style={{
-          width: '100%',
-          maxWidth: '700px',
-          padding: 'var(--space-xl) var(--space-md)',
-          backgroundColor: 'var(--bg-surface)',
-          borderRadius: 'var(--radius-lg)',
-          border: '3px solid var(--border-strong)',
+          maxWidth: '680px',
           display: 'flex',
           flexDirection: 'column',
           alignItems: 'center',
-          gap: 'var(--space-lg)',
+          gap: 'var(--space-md)',
           textAlign: 'center',
         }}
       >
-        {/* Phase Header */}
-        <div style={{ display: 'flex', flexDirection: 'column', gap: '4px' }}>
-          <span style={{ fontSize: 'var(--font-small)', color: 'var(--accent)', fontWeight: 700, textTransform: 'uppercase' }}>
-            {routineTitle}
-          </span>
-          <h2 style={{ fontSize: 'var(--font-heading)', color: 'var(--text-main)' }}>
+        <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.35rem' }}>
+          <span className="mrb-pill-tag">{routineTitle}</span>
+          <h2 style={{ fontSize: 'var(--font-heading)', marginTop: '0.25rem' }}>
             {i18n.t('encoding.header')}
           </h2>
-          <span style={{ fontSize: 'var(--font-base)', color: 'var(--text-muted)' }}>
+          <span style={{ fontSize: '0.95rem', color: 'var(--text-muted)', fontWeight: 600 }}>
             {i18n.t('encoding.step_progress', {
               current: currentStepIndex + 1,
               total: targetSteps.length,
@@ -85,50 +74,67 @@ export const EncodingPhase: React.FC<EncodingPhaseProps> = ({
           </span>
         </div>
 
-        {/* Current Step Card Display */}
+        {/* Step dots */}
+        <div style={{ display: 'flex', gap: '0.45rem', alignItems: 'center' }} aria-hidden="true">
+          {targetSteps.map((s, idx) => (
+            <span
+              key={s.id}
+              style={{
+                width: idx === currentStepIndex ? '26px' : '10px',
+                height: '10px',
+                borderRadius: 'var(--radius-pill)',
+                background: idx <= currentStepIndex ? 'var(--accent)' : 'var(--bg-surface-elevated)',
+                border: '1.5px solid var(--border-strong)',
+                transition: 'width 0.2s ease',
+              }}
+            />
+          ))}
+        </div>
+
         {currentStep && (
           <div
             style={{
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
-              gap: 'var(--space-md)',
-              padding: 'var(--space-lg)',
-              backgroundColor: 'var(--bg-card)',
-              border: '3px solid var(--brand-blue)',
+              gap: '0.85rem',
+              padding: '1.5rem 1.25rem',
+              background: 'var(--bg-blue-tint)',
+              border: '2.5px solid var(--border-strong)',
               borderRadius: 'var(--radius-lg)',
+              boxShadow: 'var(--shadow-subtle)',
               width: '100%',
-              maxWidth: '550px',
-              boxShadow: '0 8px 24px rgba(0, 0, 0, 0.2)',
+              maxWidth: '520px',
             }}
           >
             <div
               style={{
-                width: '110px',
-                height: '110px',
-                borderRadius: 'var(--radius-pill)',
-                backgroundColor: 'var(--bg-surface-elevated)',
+                width: '86px',
+                height: '86px',
+                borderRadius: 'var(--radius-lg)',
+                background: 'var(--bg-surface)',
+                border: '2.5px solid var(--border-strong)',
+                boxShadow: 'var(--shadow-subtle)',
                 display: 'flex',
                 alignItems: 'center',
                 justifyContent: 'center',
                 color: 'var(--brand-blue)',
               }}
             >
-              <IconRenderer name={currentStep.iconKey} size={64} />
+              <IconRenderer name={currentStep.iconKey} size={46} />
             </div>
 
-            <p style={{ fontSize: 'var(--font-heading)', fontWeight: 700, color: 'var(--text-main)', lineHeight: 1.3 }}>
+            <p style={{ fontFamily: 'var(--font-display)', fontSize: '1.45rem', fontWeight: 800, color: 'var(--text-main)', lineHeight: 1.3 }}>
               {currentStep.defaultText}
             </p>
           </div>
         )}
 
-        {/* Manual Next Button */}
         <Button
           variant="primary"
           size="large"
           onClick={advanceStep}
-          style={{ minWidth: '260px' }}
+          style={{ minWidth: '240px' }}
           aria-label={
             currentStepIndex + 1 < targetSteps.length
               ? `${i18n.t('btn.next')} step`
@@ -140,10 +146,10 @@ export const EncodingPhase: React.FC<EncodingPhaseProps> = ({
               ? i18n.t('btn.next')
               : i18n.t('btn.continue')}
           </span>
-          <ArrowRight size={28} />
+          <ArrowRight size={22} />
         </Button>
 
-        <p style={{ fontSize: 'var(--font-small)', color: 'var(--text-dim)' }}>
+        <p style={{ fontSize: '0.88rem', color: 'var(--text-dim)' }}>
           {i18n.t('encoding.hint')}
         </p>
       </div>
