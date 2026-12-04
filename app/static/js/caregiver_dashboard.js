@@ -54,10 +54,18 @@ class CaregiverDashboard {
     const refreshBtn = document.getElementById("btn-refresh-dashboard");
     if (refreshBtn) refreshBtn.addEventListener("click", () => this.loadAll());
 
-    // Upload memory form
+    // Upload memory form & selected filename display
     const uploadForm = document.getElementById("form-upload-memory");
     if (uploadForm) {
       uploadForm.addEventListener("submit", (e) => this.handleMemoryUpload(e));
+    }
+    const fileInput = document.getElementById("memory-file-input");
+    const fileNameLabel = document.getElementById("memory-file-name");
+    if (fileInput && fileNameLabel) {
+      fileInput.addEventListener("change", () => {
+        const picked = fileInput.files && fileInput.files[0];
+        fileNameLabel.textContent = picked ? `Selected: ${picked.name}` : "JPEG, PNG, or WebP";
+      });
     }
 
     // Clinical report button
@@ -336,29 +344,71 @@ class CaregiverDashboard {
   async handleMemoryUpload(e) {
     e.preventDefault();
     const form = e.target;
-    const formData = new FormData(form);
+    const fileInput = document.getElementById("memory-file-input");
+    const fileNameLabel = document.getElementById("memory-file-name");
+    const statusBox = document.getElementById("memory-upload-status");
     const submitBtn = form.querySelector("button[type='submit']");
+
+    const setStatus = (msg, kind) => {
+      if (!statusBox) return;
+      statusBox.style.display = "block";
+      if (kind === "error") {
+        statusBox.style.background = "#fef2f2";
+        statusBox.style.color = "#991b1b";
+        statusBox.style.border = "1px solid #fecaca";
+      } else if (kind === "success") {
+        statusBox.style.background = "#ecfdf5";
+        statusBox.style.color = "#065f46";
+        statusBox.style.border = "1px solid #a7f3d0";
+      } else {
+        statusBox.style.background = "#eff6ff";
+        statusBox.style.color = "#1e3a8a";
+        statusBox.style.border = "1px solid #bfdbfe";
+      }
+      statusBox.textContent = msg;
+    };
+
+    if (!fileInput || !fileInput.files || fileInput.files.length === 0) {
+      setStatus("Please choose a JPEG, PNG, or WebP photograph first.", "error");
+      return;
+    }
+
+    const formData = new FormData(form);
     submitBtn.disabled = true;
     submitBtn.textContent = "Analyzing Photo & Generating AI Trivia...";
+    setStatus("Uploading photograph and generating personalized questions with Gemini AI (this can take ~15-30 seconds)...", "info");
 
     try {
+      const controller = new AbortController();
+      const timeoutId = setTimeout(() => controller.abort(), 90000);
       const res = await fetch("/api/reminiscence/upload", {
         method: "POST",
-        body: formData
+        body: formData,
+        signal: controller.signal
       });
+      clearTimeout(timeoutId);
+
+      if (!res.ok) {
+        const errText = await res.text();
+        throw new Error(`Server returned ${res.status}: ${errText}`);
+      }
       const data = await res.json();
       if (data.status === "success") {
-        alert(`Memory successfully uploaded! Generated ${data.questions_generated} personalized trivia questions.`);
+        setStatus(`Uploaded! Generated ${data.questions_generated} personalized trivia questions.`, "success");
         form.reset();
+        if (fileNameLabel) fileNameLabel.textContent = "JPEG, PNG, or WebP";
         await this.loadMemories();
       } else {
-        alert("Upload failed. Please try again.");
+        setStatus("Upload failed. Please check the form and try again.", "error");
       }
     } catch (err) {
-      alert("Error uploading memory: " + err.message);
+      const msg = err.name === "AbortError"
+        ? "Upload timed out after 90 seconds. Please try again."
+        : `Error uploading memory: ${err.message}`;
+      setStatus(msg, "error");
     } finally {
       submitBtn.disabled = false;
-      submitBtn.textContent = "Upload & Generate Questions";
+      submitBtn.textContent = "Upload & Generate AI Trivia";
     }
   }
 

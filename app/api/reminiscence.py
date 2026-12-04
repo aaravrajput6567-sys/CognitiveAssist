@@ -50,7 +50,7 @@ def list_memories(user_id: Optional[int] = None, db: Session = Depends(get_db)):
     return result
 
 @router.post("/upload")
-async def upload_memory_photo(
+def upload_memory_photo(
     file: UploadFile = File(...),
     title: str = Form(...),
     event_year: str = Form("Unknown"),

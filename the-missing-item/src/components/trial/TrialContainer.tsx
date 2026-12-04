@@ -252,8 +252,8 @@ export const TrialContainer: React.FC<TrialContainerProps> = ({
     <div style={{ display: 'flex', flexDirection: 'column', gap: '0.9rem', width: '100%' }}>
       {/* Clean Progress Bar */}
       <div className="tmi-progress-bar">
-        <span style={{ fontFamily: 'var(--font-display)', fontWeight: 800 }}>
-          Mystery {trialIndex + 1} of {totalTrials}
+        <span className="tmi-pixel-heading" style={{ fontSize: '0.9rem', fontWeight: 700 }}>
+          QUEST {trialIndex + 1} / {totalTrials}
         </span>
 
         <div className="tmi-phase-pills" aria-label="Mystery phases">

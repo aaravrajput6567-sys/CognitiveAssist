@@ -210,6 +210,86 @@
           </a>
         </div>
 
+        <!-- Game 7: Story Weaver (Narrative Memory Prototype) -->
+        <div class="game-card card-story" style="border-top: 4px solid #7C3AED;">
+          <div class="card-accent-tag" style="background: rgba(124, 58, 237, 0.14); color: #6D28D9; border: 1px solid rgba(124, 58, 237, 0.35);">Narrative Memory</div>
+          <div class="game-card-top">
+            <div class="game-icon-circle icon-story" style="background: rgba(124, 58, 237, 0.14); color: #6D28D9;">
+              <span>📖</span>
+            </div>
+            <h3>Story Weaver</h3>
+            <p>Help weave gentle everyday tales with Dadi Asha, choose story details, and recall the scenes together.</p>
+          </div>
+          <a href="/static/story-weaver/index.html" class="btn btn-primary btn-large btn-story" id="btn-launch-story" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <span>Start Story Weaver</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+        <!-- Game 8: Cross The Road (Visuospatial Timing) -->
+        <div class="game-card card-cross" style="border-top: 4px solid #0EA5E9;">
+          <div class="card-accent-tag" style="background: rgba(14, 165, 233, 0.14); color: #0369A1; border: 1px solid rgba(14, 165, 233, 0.35);">Visuospatial Timing</div>
+          <div class="game-card-top">
+            <div class="game-icon-circle icon-cross" style="background: rgba(14, 165, 233, 0.14); color: #0369A1;">
+              <span>🪵</span>
+            </div>
+            <h3>Cross The Road</h3>
+            <p>Hop safely onto drifting river logs and dodge street vehicles with relaxed, crisp timing.</p>
+          </div>
+          <a href="/static/cross-the-road/index.html" class="btn btn-primary btn-large btn-cross" id="btn-launch-cross" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <span>Start Crossing</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+        <!-- Game 9: Word Search (Attention & Visual Scanning) -->
+        <div class="game-card card-wordsearch" style="border-top: 4px solid #EF4444;">
+          <div class="card-accent-tag" style="background: rgba(239, 68, 68, 0.14); color: #B91C1C; border: 1px solid rgba(239, 68, 68, 0.35);">Attention Scanning</div>
+          <div class="game-card-top">
+            <div class="game-icon-circle icon-wordsearch" style="background: rgba(239, 68, 68, 0.14); color: #B91C1C;">
+              <span>🔤</span>
+            </div>
+            <h3>Word Search</h3>
+            <p>Spot hidden everyday words across bright letter grids with smooth drag or two-tap highlighting.</p>
+          </div>
+          <a href="/static/word-search/index.html" class="btn btn-primary btn-large btn-wordsearch" id="btn-launch-wordsearch" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <span>Start Word Search</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+        <!-- Game 10: Symbol Race (Coordination & Inhibition) -->
+        <div class="game-card card-race" style="border-top: 4px solid #22C55E;">
+          <div class="card-accent-tag" style="background: rgba(34, 197, 94, 0.14); color: #15803D; border: 1px solid rgba(34, 197, 94, 0.35);">Coordination &amp; Focus</div>
+          <div class="game-card-top">
+            <div class="game-icon-circle icon-race" style="background: rgba(34, 197, 94, 0.14); color: #15803D;">
+              <span>⇄</span>
+            </div>
+            <h3>Symbol Race</h3>
+            <p>Tap left or right for matching colors and arrows, and hold still when the X symbol appears.</p>
+          </div>
+          <a href="/static/symbol-race/index.html" class="btn btn-primary btn-large btn-race" id="btn-launch-race" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <span>Start Symbol Race</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
+        <!-- Game 11: Moving Cells (Visual Working Memory & Tracking) -->
+        <div class="game-card card-cells" style="border-top: 4px solid #00A8FF;">
+          <div class="card-accent-tag" style="background: rgba(0, 168, 255, 0.14); color: #0369A1; border: 1px solid rgba(0, 168, 255, 0.35);">Spatial Memory</div>
+          <div class="game-card-top">
+            <div class="game-icon-circle icon-cells" style="background: rgba(0, 168, 255, 0.14); color: #0369A1;">
+              <span>🟦</span>
+            </div>
+            <h3>Moving Cells</h3>
+            <p>Memorize the bright blue cells, follow them as they move and stop, then tap where they landed.</p>
+          </div>
+          <a href="/static/moving-cells/index.html" class="btn btn-primary btn-large btn-cells" id="btn-launch-cells" style="text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 8px;">
+            <span>Start Moving Cells</span>
+            <span class="btn-arrow">→</span>
+          </a>
+        </div>
+
       </div>
 
       <!-- Active Game Arena (Dynamically Populated) -->
@@ -289,6 +369,9 @@
                   Need a Helpful Clue?
                 </button>
                 <div id="reminiscence-feedback" class="reminiscence-feedback-label"></div>
+                <button class="btn btn-primary" id="btn-reminiscence-next" style="display:none;">
+                  Next Memory →
+                </button>
               </div>
             </div>
           </div>
@@ -297,6 +380,41 @@
         <!-- 4. Morning Routine Builder Board (Research Prototype) -->
         <div class="game-board-container" id="arena-routine" style="display:none; width:100%; min-height:85vh; padding:0;">
           <iframe id="iframe-routine" src="/static/routine/index.html?v=2" style="width:100%; height:85vh; border:none; border-radius:16px; background-color:transparent;" title="Morning Routine Builder"></iframe>
+        </div>
+
+        <!-- 5. Neighbourhood Walk Board (Spatial Memory Prototype) -->
+        <div class="game-board-container" id="arena-walk" style="display:none; width:100%; min-height:85vh; padding:0;">
+          <iframe id="iframe-walk" data-src="/static/walk/index.html" style="width:100%; height:85vh; border:none; border-radius:16px; background-color:transparent;" title="Neighbourhood Walk"></iframe>
+        </div>
+
+        <!-- 6. The Missing Item Board (Source Memory Prototype) -->
+        <div class="game-board-container" id="arena-missing" style="display:none; width:100%; min-height:85vh; padding:0;">
+          <iframe id="iframe-missing" data-src="/static/missing-item/index.html" style="width:100%; height:85vh; border:none; border-radius:16px; background-color:transparent;" title="The Missing Item"></iframe>
+        </div>
+
+        <!-- 7. Story Weaver Board (Narrative Memory Prototype) -->
+        <div class="game-board-container" id="arena-story" style="display:none; width:100%; min-height:85vh; padding:0;">
+          <iframe id="iframe-story" data-src="/static/story-weaver/index.html" style="width:100%; height:85vh; border:none; border-radius:16px; background-color:transparent;" title="Story Weaver"></iframe>
+        </div>
+
+        <!-- 8. Cross The Road Board (Visuospatial Timing) -->
+        <div class="game-board-container" id="arena-cross" style="display:none; width:100%; height:calc(100vh - 235px); min-height:520px; padding:0;">
+          <iframe id="iframe-cross" data-src="/static/cross-the-road/index.html" style="width:100%; height:100%; min-height:520px; border:none; border-radius:16px; background-color:transparent;" title="Cross The Road"></iframe>
+        </div>
+
+        <!-- 9. Word Search Board (Attention Scanning) -->
+        <div class="game-board-container" id="arena-wordsearch" style="display:none; width:100%; height:calc(100vh - 235px); min-height:520px; padding:0;">
+          <iframe id="iframe-wordsearch" data-src="/static/word-search/index.html" style="width:100%; height:100%; min-height:520px; border:none; border-radius:16px; background-color:transparent;" title="Word Search"></iframe>
+        </div>
+
+        <!-- 10. Symbol Race Board (Coordination & Inhibition) -->
+        <div class="game-board-container" id="arena-race" style="display:none; width:100%; height:calc(100vh - 235px); min-height:520px; padding:0;">
+          <iframe id="iframe-race" data-src="/static/symbol-race/index.html" style="width:100%; height:100%; min-height:520px; border:none; border-radius:16px; background-color:transparent;" title="Symbol Race"></iframe>
+        </div>
+
+        <!-- 11. Moving Cells Board (Spatial Memory & Tracking) -->
+        <div class="game-board-container" id="arena-cells" style="display:none; width:100%; height:calc(100vh - 235px); min-height:520px; padding:0;">
+          <iframe id="iframe-cells" data-src="/static/moving-cells/index.html" style="width:100%; height:100%; min-height:520px; border:none; border-radius:16px; background-color:transparent;" title="Moving Cells"></iframe>
         </div>
 
       </div>
@@ -510,14 +628,15 @@
                   <div class="file-picker-wrap">
                     <label class="file-picker-btn">
                       <span>Choose Photo</span>
-                      <input type="file" name="file" accept="image/*" required>
+                      <input type="file" id="memory-file-input" name="file" accept="image/*" required>
                     </label>
-                    <span class="file-picker-note">JPEG, PNG, or WebP</span>
+                    <span class="file-picker-note" id="memory-file-name">JPEG, PNG, or WebP</span>
                   </div>
                   <button type="submit" class="btn btn-primary btn-generate-ai">
                     Upload &amp; Generate AI Trivia
                   </button>
                 </div>
+                <div id="memory-upload-status" style="display:none; margin-top:0.85rem; padding:0.75rem 1rem; border-radius:10px; font-size:0.92rem; font-weight:600;"></div>
               </form>
 
               <!-- Gallery of Memories -->
@@ -626,9 +745,9 @@
   <script src="/static/js/cv_tracker.js?v=2.7"></script>
   <script src="/static/js/games/memory_matrix.js?v=2.7"></script>
   <script src="/static/js/games/reaction_stroop.js?v=2.7"></script>
-  <script src="/static/js/games/reminiscence_quiz.js?v=2.8"></script>
-  <script src="/static/js/caregiver_dashboard.js?v=3.0"></script>
-  <script src="/static/js/app.js?v=3.6"></script>
+  <script src="/static/js/games/reminiscence_quiz.js?v=2.9"></script>
+  <script src="/static/js/caregiver_dashboard.js?v=3.1"></script>
+  <script src="/static/js/app.js?v=4.1"></script>
 
 </body>
 </html>

@@ -358,9 +358,71 @@ class AppController {
     const btnRoutine = document.getElementById("btn-launch-routine");
     if (btnRoutine) {
       btnRoutine.addEventListener("click", (e) => {
-        // If user wants in-arena play
         e.preventDefault();
         this.launchGame("routine");
+      });
+    }
+
+    // Launch Neighbourhood Walk (embedded to keep Biometrics HUD active)
+    const btnWalk = document.getElementById("btn-launch-walk");
+    if (btnWalk) {
+      btnWalk.addEventListener("click", (e) => {
+        e.preventDefault();
+        this.launchGame("walk");
+      });
+    }
+
+    // Launch The Missing Item (embedded to keep Biometrics HUD active)
+    const btnMissing = document.getElementById("btn-launch-missing");
+    if (btnMissing) {
+      btnMissing.addEventListener("click", (e) => {
+        e.preventDefault();
+        this.launchGame("missing");
+      });
+    }
+
+    // Launch Story Weaver (embedded to keep Biometrics HUD active)
+    const btnStory = document.getElementById("btn-launch-story");
+    if (btnStory) {
+      btnStory.addEventListener("click", (e) => {
+        e.preventDefault();
+        this.launchGame("story");
+      });
+    }
+
+    // Launch Cross The Road (embedded to keep Biometrics HUD active)
+    const btnCross = document.getElementById("btn-launch-cross");
+    if (btnCross) {
+      btnCross.addEventListener("click", (e) => {
+        e.preventDefault();
+        this.launchGame("cross");
+      });
+    }
+
+    // Launch Word Search (embedded to keep Biometrics HUD active)
+    const btnWordSearch = document.getElementById("btn-launch-wordsearch");
+    if (btnWordSearch) {
+      btnWordSearch.addEventListener("click", (e) => {
+        e.preventDefault();
+        this.launchGame("wordsearch");
+      });
+    }
+
+    // Launch Symbol Race (embedded to keep Biometrics HUD active)
+    const btnRace = document.getElementById("btn-launch-race");
+    if (btnRace) {
+      btnRace.addEventListener("click", (e) => {
+        e.preventDefault();
+        this.launchGame("race");
+      });
+    }
+
+    // Launch Moving Cells (embedded to keep Biometrics HUD active)
+    const btnCells = document.getElementById("btn-launch-cells");
+    if (btnCells) {
+      btnCells.addEventListener("click", (e) => {
+        e.preventDefault();
+        this.launchGame("cells");
       });
     }
 
@@ -375,6 +437,10 @@ class AppController {
         if (topRow) topRow.style.display = "flex";
         document.getElementById("senior-game-selector").style.display = "grid";
         document.querySelectorAll(".game-board-container").forEach(c => c.style.display = "none");
+        ["iframe-walk", "iframe-missing", "iframe-story", "iframe-cross", "iframe-wordsearch", "iframe-race", "iframe-cells"].forEach((id) => {
+          const el = document.getElementById(id);
+          if (el) el.src = "about:blank";
+        });
       });
     }
   }
@@ -389,6 +455,13 @@ class AppController {
     arena.classList.add("active");
 
     document.querySelectorAll(".game-board-container").forEach(c => c.style.display = "none");
+
+    const loadIframe = (id) => {
+      const iframe = document.getElementById(id);
+      if (iframe && iframe.dataset.src) {
+        iframe.src = `${iframe.dataset.src}?v=${Date.now()}`;
+      }
+    };
 
     if (gameKey === "matrix") {
       document.getElementById("arena-matrix").style.display = "block";
@@ -405,6 +478,34 @@ class AppController {
     } else if (gameKey === "routine") {
       document.getElementById("arena-routine").style.display = "block";
       document.getElementById("arena-game-title").textContent = "Morning Routine Builder - Memory Training (Research Prototype)";
+    } else if (gameKey === "walk") {
+      document.getElementById("arena-walk").style.display = "block";
+      document.getElementById("arena-game-title").textContent = "Neighbourhood Walk - Spatial Memory (Research Prototype)";
+      loadIframe("iframe-walk");
+    } else if (gameKey === "missing") {
+      document.getElementById("arena-missing").style.display = "block";
+      document.getElementById("arena-game-title").textContent = "The Missing Item - Source Memory (Research Prototype)";
+      loadIframe("iframe-missing");
+    } else if (gameKey === "story") {
+      document.getElementById("arena-story").style.display = "block";
+      document.getElementById("arena-game-title").textContent = "Story Weaver - Narrative Memory (Research Prototype)";
+      loadIframe("iframe-story");
+    } else if (gameKey === "cross") {
+      document.getElementById("arena-cross").style.display = "block";
+      document.getElementById("arena-game-title").textContent = "Cross The Road - Visuospatial Timing";
+      loadIframe("iframe-cross");
+    } else if (gameKey === "wordsearch") {
+      document.getElementById("arena-wordsearch").style.display = "block";
+      document.getElementById("arena-game-title").textContent = "Word Search - Attention & Visual Scanning";
+      loadIframe("iframe-wordsearch");
+    } else if (gameKey === "race") {
+      document.getElementById("arena-race").style.display = "block";
+      document.getElementById("arena-game-title").textContent = "Symbol Race - Coordination & Focus";
+      loadIframe("iframe-race");
+    } else if (gameKey === "cells") {
+      document.getElementById("arena-cells").style.display = "block";
+      document.getElementById("arena-game-title").textContent = "Moving Cells - Spatial Memory & Tracking";
+      loadIframe("iframe-cells");
     }
   }
 

@@ -130,16 +130,14 @@ export const RetentionPhase: React.FC<RetentionPhaseProps> = ({
               type="button"
               onClick={() => handleCardTap(idx)}
               aria-label={isOpen ? card.label : `Card ${idx + 1}`}
+              className="tmi-retro-tile"
               style={{
-                minHeight: '108px',
-                borderRadius: '16px',
-                border: '2.5px solid var(--border-strong)',
+                minHeight: '112px',
                 background: card.matched
                   ? 'var(--ca-green-tint)'
                   : isOpen
                   ? 'var(--ca-yellow-tint)'
-                  : 'var(--bg-surface-elevated)',
-                boxShadow: 'var(--shadow-subtle)',
+                  : 'repeating-linear-gradient(45deg, var(--bg-surface-elevated), var(--bg-surface-elevated) 8px, var(--bg-bevel-inner) 8px, var(--bg-bevel-inner) 16px)',
                 display: 'flex',
                 flexDirection: 'column',
                 alignItems: 'center',
@@ -152,11 +150,13 @@ export const RetentionPhase: React.FC<RetentionPhaseProps> = ({
               {isOpen ? (
                 <>
                   {renderCardIcon(card.iconKey, card.color)}
-                  <span style={{ fontSize: '0.78rem', fontWeight: 800 }}>{card.label}</span>
+                  <span style={{ fontSize: '0.82rem', fontWeight: 800 }}>{card.label}</span>
                   {card.matched && <CheckCircle2 size={16} color="#15803D" />}
                 </>
               ) : (
-                <span style={{ fontSize: '1.6rem', fontWeight: 900, color: 'var(--text-dim)' }}>?</span>
+                <span className="tmi-pixel-heading" style={{ fontSize: '1.4rem', color: 'var(--text-main)', background: 'var(--bg-surface)', padding: '0.15rem 0.55rem', border: '2px solid var(--border-strong)', borderRadius: '4px' }}>
+                  ?
+                </span>
               )}
             </button>
           );

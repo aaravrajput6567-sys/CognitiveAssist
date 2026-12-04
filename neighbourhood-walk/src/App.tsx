@@ -229,6 +229,7 @@ export const App: React.FC = () => {
     storageService.saveSettings(updated);
   };
 
+  const isEmbedded = typeof window !== 'undefined' && window.self !== window.top;
   const themeClass = isDarkTheme ? 'theme-high-contrast-dark' : 'theme-warm-light';
 
   return (
@@ -236,10 +237,12 @@ export const App: React.FC = () => {
       {/* CognitiveAssist-Unified Sticky Header */}
       <header className="ca-app-header" role="banner">
         <div className="ca-header-left">
-          <a href="/app" className="ca-back-hub-btn" title="Back to CognitiveAssist Games Hub">
-            <ArrowLeft size={18} />
-            <span>Back to Games Hub</span>
-          </a>
+          {!isEmbedded && (
+            <a href="/app" className="ca-back-hub-btn" title="Back to CognitiveAssist Games Hub">
+              <ArrowLeft size={18} />
+              <span>Back to Games Hub</span>
+            </a>
+          )}
 
           <div className="ca-brand-wrap">
             <div className="ca-logo-badge" aria-hidden="true">🧭</div>

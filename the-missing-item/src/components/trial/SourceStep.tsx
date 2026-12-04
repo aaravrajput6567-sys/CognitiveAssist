@@ -67,7 +67,8 @@ export const SourceStep: React.FC<SourceStepProps> = ({
       <h2 style={{ fontSize: '1.5rem' }}>Who told you this clue?</h2>
 
       <div className="tmi-speech-bubble" style={{ maxWidth: '620px', textAlign: 'center' }}>
-        <p style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#23292D' }}>
+        <span className="tmi-dialogue-tag">WHO SHARED THIS CLUE?</span>
+        <p style={{ margin: 0, fontSize: '1.15rem', fontWeight: 700, color: '#1F262B' }}>
           “{currentClue.text}”
         </p>
       </div>
@@ -79,13 +80,11 @@ export const SourceStep: React.FC<SourceStepProps> = ({
             type="button"
             onClick={() => handleSelectNpc(npc)}
             aria-label={`Choose ${npc.name} (${npc.relation})`}
+            className="tmi-retro-tile"
             style={{
-              minHeight: '132px',
-              padding: '0.85rem',
-              borderRadius: '18px',
-              border: '2.5px solid var(--border-strong)',
+              minHeight: '138px',
+              padding: '0.9rem',
               background: 'var(--bg-surface-elevated)',
-              boxShadow: 'var(--shadow-button)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',

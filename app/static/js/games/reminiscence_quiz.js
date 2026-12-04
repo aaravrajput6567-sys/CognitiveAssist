@@ -13,9 +13,11 @@ class ReminiscenceQuizGame {
     this.optionsContainer = document.getElementById("reminiscence-options");
     this.hintBtn = document.getElementById("btn-reminiscence-hint");
     this.speakBtn = document.getElementById("btn-reminiscence-speak");
+    this.nextBtn = document.getElementById("btn-reminiscence-next");
     this.feedbackEl = document.getElementById("reminiscence-feedback");
     this.scoreEl = document.getElementById("reminiscence-score");
     this.progressEl = document.getElementById("reminiscence-progress");
+    this.advanceTimer = null;
 
     this.initControls();
   }
@@ -27,12 +29,26 @@ class ReminiscenceQuizGame {
     if (this.speakBtn) {
       this.speakBtn.addEventListener("click", () => this.speakCurrentQuestion());
     }
+    if (this.nextBtn) {
+      this.nextBtn.addEventListener("click", () => {
+        if (this.advanceTimer) {
+          clearTimeout(this.advanceTimer);
+          this.advanceTimer = null;
+        }
+        this.renderQuestion(this.currentIndex + 1);
+      });
+    }
   }
 
   async init() {
+    if (this.advanceTimer) {
+      clearTimeout(this.advanceTimer);
+      this.advanceTimer = null;
+    }
     this.score = 0;
     this.currentIndex = 0;
-    this.feedbackEl.textContent = "";
+    if (this.feedbackEl) this.feedbackEl.textContent = "";
+    if (this.nextBtn) this.nextBtn.style.display = "none";
 
     try {
       const res = await fetch("/api/reminiscence/trivia-game");
@@ -48,6 +64,12 @@ class ReminiscenceQuizGame {
   }
 
   renderQuestion(index) {
+    if (this.advanceTimer) {
+      clearTimeout(this.advanceTimer);
+      this.advanceTimer = null;
+    }
+    if (this.nextBtn) this.nextBtn.style.display = "none";
+
     if (index >= this.deck.length) {
       this.finishGame();
       return;
@@ -89,6 +111,11 @@ class ReminiscenceQuizGame {
   }
 
   handleAnswer(chosenIndex, btn, item) {
+    if (this.advanceTimer) {
+      clearTimeout(this.advanceTimer);
+      this.advanceTimer = null;
+    }
+
     const isCorrect = chosenIndex === item.correct_index;
     const allButtons = this.optionsContainer.querySelectorAll(".option-btn");
     allButtons.forEach(b => b.disabled = true);
@@ -96,8 +123,8 @@ class ReminiscenceQuizGame {
     if (isCorrect) {
       btn.classList.add("correct");
       this.score += 25;
-      if (this.progressEl) this.progressEl.textContent = `Memory ${index + 1} of ${this.deck.length}`;
-    if (this.scoreEl) this.scoreEl.textContent = `Score: ${this.score}`;
+      if (this.progressEl) this.progressEl.textContent = `Memory ${this.currentIndex + 1} of ${this.deck.length}`;
+      if (this.scoreEl) this.scoreEl.textContent = `Score: ${this.score}`;
       if (this.feedbackEl) {
         this.feedbackEl.textContent = item.warm_explanation || "Wonderful memory! That is completely right.";
         this.feedbackEl.style.color = "#16a34a";
@@ -105,14 +132,22 @@ class ReminiscenceQuizGame {
       this.speakText(item.warm_explanation || "Wonderful memory! That is right.");
     } else {
       btn.classList.add("wrong");
-      allButtons[item.correct_index].classList.add("correct");
+      if (allButtons[item.correct_index]) {
+        allButtons[item.correct_index].classList.add("correct");
+      }
       if (this.feedbackEl) {
-        this.feedbackEl.textContent = item.warm_explanation || `The right memory was: ${item.options[item.correct_index]}.`;
+        this.feedbackEl.textContent = item.warm_explanation || `The right memory was: ${item.options[item.correct_index] || ""}.`;
         this.feedbackEl.style.color = "#d97706";
       }
     }
 
-    setTimeout(() => {
+    if (this.nextBtn) {
+      this.nextBtn.textContent = this.currentIndex + 1 >= this.deck.length ? "Finish Session →" : "Next Memory →";
+      this.nextBtn.style.display = "inline-flex";
+    }
+
+    this.advanceTimer = setTimeout(() => {
+      this.advanceTimer = null;
       this.renderQuestion(this.currentIndex + 1);
     }, 3800);
   }

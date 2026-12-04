@@ -66,7 +66,8 @@ export const RecognitionStep: React.FC<RecognitionStepProps> = ({
       <h2 style={{ fontSize: '1.5rem' }}>Did someone share this clue with you?</h2>
 
       <div className="tmi-speech-bubble" style={{ maxWidth: '620px', textAlign: 'center' }}>
-        <p style={{ margin: 0, fontSize: '1.18rem', fontWeight: 700, color: '#23292D' }}>
+        <span className="tmi-dialogue-tag">CLUE CHECK</span>
+        <p style={{ margin: 0, fontSize: '1.18rem', fontWeight: 700, color: '#1F262B' }}>
           “{current.text}”
         </p>
       </div>

@@ -66,7 +66,7 @@ export const SessionWrapUp: React.FC<SessionWrapUpProps> = ({
             Stroll Again
           </Button>
 
-          <a href="/app" className="ca-btn ca-btn-outline ca-btn-lg" style={{ textDecoration: 'none' }}>
+          <a href="/app" target="_top" className="ca-btn ca-btn-outline ca-btn-lg" style={{ textDecoration: 'none' }}>
             <ArrowLeft size={20} />
             <span>Back to Games Hub</span>
           </a>

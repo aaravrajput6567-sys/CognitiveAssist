@@ -13,6 +13,7 @@ import { CaregiverPortal } from './components/caregiver/CaregiverPortal.tsx';
 import { LiveAnnouncer } from './components/common/LiveAnnouncer.tsx';
 import { CalibrationBlock } from './components/onboarding/CalibrationBlock.tsx';
 import { WelcomeScreen } from './components/onboarding/WelcomeScreen.tsx';
+import { ItemIconSvg } from './components/svg/ItemIconSvg.tsx';
 import { TrialContainer, type CompletedMysteryMetrics } from './components/trial/TrialContainer.tsx';
 import { SessionWrapUp } from './components/wrapup/SessionWrapUp.tsx';
 
@@ -204,17 +205,23 @@ export const App: React.FC = () => {
     setSettings(updated);
   };
 
+  const isEmbedded = typeof window !== 'undefined' && window.self !== window.top;
+
   return (
     <div className="tmi-shell">
       <header className="tmi-header" role="banner">
         <div className="tmi-header-left">
-          <a href="/app" className="tmi-back-btn" title="Back to CognitiveAssist Games Hub">
-            <ArrowLeft size={18} />
-            <span>Back to Games Hub</span>
-          </a>
+          {!isEmbedded && (
+            <a href="/app" className="tmi-back-btn" title="Back to CognitiveAssist Games Hub">
+              <ArrowLeft size={18} />
+              <span>Back to Games Hub</span>
+            </a>
+          )}
 
           <div className="tmi-brand-wrap">
-            <div className="tmi-logo-badge" aria-hidden="true">🔍</div>
+            <div className="tmi-logo-badge" aria-hidden="true">
+              <ItemIconSvg iconKey="magnifier" size={26} />
+            </div>
             <span className="tmi-brand-title">The Missing Item</span>
           </div>
         </div>
@@ -325,6 +332,10 @@ export const App: React.FC = () => {
           speechService.setEnabled(updated.speechEnabled);
         }}
       />
+
+      <footer className="tmi-footer" role="contentinfo">
+        Research prototype. Not a medical device. Not for diagnosis or treatment.
+      </footer>
     </div>
   );
 };

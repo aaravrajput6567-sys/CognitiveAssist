@@ -1,7 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { CheckCircle, Glasses, KeyRound, Umbrella } from 'lucide-react';
+import { CheckCircle } from 'lucide-react';
 import { speechService } from '../../services/speechService.ts';
 import type { CalibrationData } from '../../types/session.ts';
+import { ItemIconSvg } from '../svg/ItemIconSvg.tsx';
 
 interface CalibrationBlockProps {
   onComplete: (data: CalibrationData) => void;
@@ -9,25 +10,19 @@ interface CalibrationBlockProps {
 
 const TARGETS = [
   {
-    id: 'glasses',
+    id: 'glasses' as const,
     prompt: 'Tap the reading glasses when you are ready!',
-    icon: Glasses,
     bg: 'var(--ca-yellow-tint)',
-    color: '#B45309',
   },
   {
-    id: 'keys',
+    id: 'keys' as const,
     prompt: 'Tap the house keys when you are ready!',
-    icon: KeyRound,
     bg: 'var(--ca-blue-tint)',
-    color: '#2563EB',
   },
   {
-    id: 'umbrella',
+    id: 'umbrella' as const,
     prompt: 'Tap the umbrella when you are ready!',
-    icon: Umbrella,
     bg: 'var(--ca-green-tint)',
-    color: '#15803D',
   },
 ] as const;
 
@@ -38,7 +33,6 @@ export const CalibrationBlock: React.FC<CalibrationBlockProps> = ({ onComplete }
   const startRef = useRef<number>(Date.now());
 
   const target = TARGETS[step]!;
-  const Icon = target.icon;
 
   useEffect(() => {
     startRef.current = Date.now();
@@ -76,9 +70,9 @@ export const CalibrationBlock: React.FC<CalibrationBlockProps> = ({ onComplete }
   return (
     <div className="tmi-card tmi-hero-card" style={{ maxWidth: '640px', margin: '0 auto' }}>
       <div className="tmi-pill-tag">
-        <span>Gentle Warm-Up</span>
+        <span>WARM-UP STAGE</span>
         <span>•</span>
-        <span>Step {step + 1} of 3</span>
+        <span>ITEM {step + 1} OF 3</span>
       </div>
 
       {!done ? (
@@ -89,23 +83,22 @@ export const CalibrationBlock: React.FC<CalibrationBlockProps> = ({ onComplete }
             type="button"
             onClick={handleTap}
             aria-label={target.prompt}
+            className="tmi-retro-tile"
             style={{
-              width: '158px',
-              height: '158px',
-              borderRadius: '999px',
+              width: '164px',
+              height: '164px',
               background: target.bg,
-              border: '3px solid var(--border-strong)',
-              boxShadow: 'var(--shadow-card)',
               display: 'flex',
               flexDirection: 'column',
               alignItems: 'center',
               justifyContent: 'center',
-              gap: '0.45rem',
-              color: target.color,
+              gap: '0.55rem',
             }}
           >
-            <Icon size={66} />
-            <span style={{ fontWeight: 800, color: '#23292D', fontSize: '0.95rem' }}>TAP</span>
+            <ItemIconSvg iconKey={target.id} size={74} />
+            <span className="tmi-pixel-heading" style={{ color: '#1F262B', fontSize: '0.88rem' }}>
+              ▶ TAP
+            </span>
           </button>
 
           <p style={{ fontSize: '0.92rem', color: 'var(--text-dim)', margin: 0 }}>
@@ -115,7 +108,9 @@ export const CalibrationBlock: React.FC<CalibrationBlockProps> = ({ onComplete }
       ) : (
         <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '0.75rem', padding: '1rem 0' }}>
           <CheckCircle size={68} color="#15803D" />
-          <h2 style={{ fontSize: '1.6rem' }}>Warm-Up Complete!</h2>
+          <h2 className="tmi-pixel-heading" style={{ fontSize: '1.45rem' }}>
+            Warm-Up Complete!
+          </h2>
         </div>
       )}
     </div>

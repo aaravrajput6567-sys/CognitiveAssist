@@ -11,6 +11,7 @@ from .api import (
     telemetry_router,
     reminiscence_router,
     analytics_router,
+    story_weaver_router,
 )
 
 # Initialize Database tables
@@ -37,6 +38,7 @@ app.include_router(games_router, prefix=settings.API_PREFIX)
 app.include_router(telemetry_router, prefix=settings.API_PREFIX)
 app.include_router(reminiscence_router, prefix=settings.API_PREFIX)
 app.include_router(analytics_router, prefix=settings.API_PREFIX)
+app.include_router(story_weaver_router, prefix=settings.API_PREFIX)
 
 # Mount Static and Upload directories
 app.mount("/uploads", StaticFiles(directory=str(UPLOAD_DIR)), name="uploads")
@@ -77,6 +79,66 @@ def serve_missing():
     if index_path.exists():
         return FileResponse(str(index_path))
     return {"message": "The Missing Item dist not found. Please run npm run build."}
+
+# Mount Story Weaver (Narrative Memory Prototype)
+STORY_DIST_DIR = Path(__file__).resolve().parent.parent / "story-weaver" / "dist"
+if STORY_DIST_DIR.exists():
+    app.mount("/story-weaver", StaticFiles(directory=str(STORY_DIST_DIR), html=True), name="story-weaver")
+
+@app.get("/story")
+def serve_story():
+    index_path = STORY_DIST_DIR / "index.html"
+    if index_path.exists():
+        return FileResponse(str(index_path))
+    return {"message": "Story Weaver dist not found. Please run npm run build."}
+
+# Mount Cross The Road (Visuospatial Arcade Exercise)
+CROSS_DIST_DIR = Path(__file__).resolve().parent.parent / "cross-the-road" / "dist"
+if CROSS_DIST_DIR.exists():
+    app.mount("/cross-the-road", StaticFiles(directory=str(CROSS_DIST_DIR), html=True), name="cross-the-road")
+
+@app.get("/cross")
+def serve_cross():
+    index_path = CROSS_DIST_DIR / "index.html"
+    if index_path.exists():
+        return FileResponse(str(index_path))
+    return {"message": "Cross The Road dist not found. Please run npm run build."}
+
+# Mount Word Search (Attention & Visual Scanning Exercise)
+WORD_DIST_DIR = Path(__file__).resolve().parent.parent / "word-search" / "dist"
+if WORD_DIST_DIR.exists():
+    app.mount("/word-search", StaticFiles(directory=str(WORD_DIST_DIR), html=True), name="word-search")
+
+@app.get("/words")
+def serve_word_search():
+    index_path = WORD_DIST_DIR / "index.html"
+    if index_path.exists():
+        return FileResponse(str(index_path))
+    return {"message": "Word Search dist not found. Please run npm run build."}
+
+# Mount Symbol Race (Coordination & Response Inhibition Exercise)
+RACE_DIST_DIR = Path(__file__).resolve().parent.parent / "symbol-race" / "dist"
+if RACE_DIST_DIR.exists():
+    app.mount("/symbol-race", StaticFiles(directory=str(RACE_DIST_DIR), html=True), name="symbol-race")
+
+@app.get("/race")
+def serve_symbol_race():
+    index_path = RACE_DIST_DIR / "index.html"
+    if index_path.exists():
+        return FileResponse(str(index_path))
+    return {"message": "Symbol Race dist not found. Please run npm run build."}
+
+# Mount Moving Cells (Spatial Working Memory & Tracking)
+CELLS_DIST_DIR = Path(__file__).resolve().parent.parent / "moving-cells" / "dist"
+if CELLS_DIST_DIR.exists():
+    app.mount("/moving-cells", StaticFiles(directory=str(CELLS_DIST_DIR), html=True), name="moving-cells")
+
+@app.get("/cells")
+def serve_moving_cells():
+    index_path = CELLS_DIST_DIR / "index.html"
+    if index_path.exists():
+        return FileResponse(str(index_path))
+    return {"message": "Moving Cells dist not found. Please run npm run build."}
 
 @app.get("/health")
 def health_check():
